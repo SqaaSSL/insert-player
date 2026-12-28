@@ -31,6 +31,8 @@ interface TrialGameChoiceProps {
   intro?: string | null;
   /** Arrived from a game on the home page: list it first and make it the primary action. */
   preferred?: TrialGameMode | null;
+  /** Which demos to offer. Fight only until further notice. */
+  modes?: readonly TrialGameMode[];
 }
 
 /** The first solo trial uses ready-made characters and needs no account. */
@@ -39,8 +41,9 @@ export function TrialGameChoice({
   showPreviews = false,
   onSkip,
   skipLabel = 'Skip the demo · Create my character',
-  intro = 'Try first · choose your game',
+  intro = 'Try first',
   preferred = null,
+  modes = ['fight'],
 }: TrialGameChoiceProps) {
   const launching = useRef(false);
   const [pending, setPending] = useState<TrialGameMode | null>(null);
@@ -65,7 +68,7 @@ export function TrialGameChoice({
     <div className={`trial-game-choice${showPreviews ? ' trial-game-choice--cards' : ''}`} role="group" aria-label="Try first">
       {intro ? <p className="trial-game-choice__intro">{intro}</p> : null}
       <div className="trial-game-choice__options">
-        {(preferred === 'fight' ? ['fight', 'aura'] as const : ['aura', 'fight'] as const).map((mode) => {
+        {[...modes].sort((a, b) => (a === preferred ? -1 : b === preferred ? 1 : 0)).map((mode) => {
           const content = TRIAL_GAME_CONTENT[mode];
           return (
             <div key={mode} className={`trial-game-choice__option${preferred === mode ? ' is-preferred' : ''}`}>
@@ -75,7 +78,7 @@ export function TrialGameChoice({
                   <span className="trial-game-choice__genre">{content.genre}</span>
                 </div>
               ) : null}
-              <Button variant={!preferred || preferred === mode ? 'primary' : 'secondary'} size="lg" disabled={pending !== null} onClick={() => void play(mode)}>
+              <Button variant={!preferred || preferred === mode || modes.length === 1 ? 'primary' : 'secondary'} size="lg" disabled={pending !== null} onClick={() => void play(mode)}>
                 {content.playLabel}
               </Button>
               <p>{content.blurb}</p>

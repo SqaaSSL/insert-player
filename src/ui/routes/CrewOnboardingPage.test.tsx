@@ -91,7 +91,7 @@ describe('Crew onboarding presentation', () => {
     );
 
     expect(markup).toContain('Your First Game');
-    expect(markup).toContain('Try Aura');
+    expect(markup).not.toContain('Try Aura');
     expect(markup).toContain('Try Fight');
     expect(markup).not.toContain('Try Rush');
     expect(markup).toContain('Skip the demo · Create my character');

@@ -530,7 +530,7 @@
     radial-gradient(120% 70% at 50% 110%, rgba(255, 42, 42, 0.22), transparent 60%);
 }
 .fight-home__freeplay {
-  @apply absolute left-4 top-3 z-[3] font-arcade text-[10px] uppercase tracking-[0.2em] text-asf-red
+  @apply absolute left-4 top-[4.5rem] z-[3] font-arcade text-[10px] uppercase tracking-[0.2em] text-asf-red
          [text-shadow:0_0_8px_rgba(255,42,42,0.9)] animate-[fight-home-blink_1.1s_steps(1)_infinite];
 }
 .fight-home__marquee {
@@ -593,5 +593,48 @@
   .fight-home__coin,
   .fight-home__hero--attract .fight-home__actions .asf-btn--primary {
     @apply animate-none;
+  }
+}
+
+/* Proof card over the attract hero: the selfie behind the fighter in the
+   hoodie, an arrow, and his fighter still. A stranger gets the trick
+   without the film. */
+.fight-home__proof {
+  @apply absolute right-5 top-12 z-[3] m-0 grid w-max max-w-[min(52%,340px)] grid-cols-[auto_auto_auto] items-center gap-x-2 gap-y-2
+         rounded-[6px] border border-asf-gold/45 bg-asf-bg-deep/85 p-3 shadow-[0_0_28px_rgba(255,214,90,0.18),0_8px_24px_rgba(0,0,0,0.6)] backdrop-blur-[2px];
+}
+.fight-home__proof-photo {
+  @apply h-[116px] w-auto -rotate-3 rounded-[3px] border-[5px] border-b-[14px] border-white bg-white object-cover shadow-[0_6px_14px_rgba(0,0,0,0.65)];
+}
+.fight-home__proof-arrow {
+  @apply font-arcade text-[22px] leading-none text-asf-gold [text-shadow:0_0_10px_rgba(255,214,90,0.85)];
+}
+.fight-home__proof-fighter {
+  @apply h-[128px] w-auto rounded-[3px] border border-asf-gold/60 object-cover shadow-[0_0_16px_rgba(255,42,42,0.45)];
+}
+.fight-home__proof figcaption {
+  @apply col-span-3 m-0 max-w-[28ch] font-sans text-[12px] leading-snug text-asf-cream;
+}
+.fight-home__proof figcaption strong {
+  @apply mr-1 font-arcade text-[9px] uppercase tracking-[0.14em] text-asf-gold;
+}
+@media (max-width: 780px) {
+  .fight-home__proof {
+    @apply right-3 top-11 max-w-[calc(100%-24px)] gap-x-1.5 p-2;
+  }
+  .fight-home__proof-photo {
+    @apply h-[78px] border-[3px] border-b-[10px];
+  }
+  .fight-home__proof-arrow {
+    @apply text-[16px];
+  }
+  .fight-home__proof-fighter {
+    @apply h-[86px];
+  }
+  .fight-home__proof figcaption {
+    @apply text-[11px];
+  }
+  .fight-home__marquee {
+    @apply pt-36;
   }
 }

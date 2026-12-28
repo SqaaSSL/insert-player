@@ -12,7 +12,6 @@ const NAV_TARGETS: AppHeaderNavTarget[] = [
   { route: '/menu', label: 'Play' },
   { route: '/gallery', label: 'My characters' },
   { route: '/battles', label: 'My battles' },
-  { route: '/challenges', label: 'Challenges' },
 ];
 
 interface AppHeaderProps {

@@ -105,7 +105,6 @@ export function GameLandingPage({ mode, onPlay, onCreate, onExplore, onOpenChara
   const content = GAME_ENTRY_CONTENT[mode];
   const rookieQuote = quoteGenerationPackage('rookie', 'complete');
   const completeQuote = quoteGenerationPackage('contender', 'complete');
-  const otherModes = (['aura', 'fight', 'rush'] as const).filter((game) => game !== mode);
   return (
     <div className={`product-entry product-entry--${mode}`}>
       <section className="product-entry__hero product-entry__hero--gameplay-first" aria-labelledby="game-entry-title">
@@ -162,10 +161,6 @@ export function GameLandingPage({ mode, onPlay, onCreate, onExplore, onOpenChara
         </div>
       </section>
 
-      <nav className="product-entry__other-games" aria-label="Other Insert Player games">
-        <span>One identity. More ways to play.</span>
-        {otherModes.map((game) => <button key={game} className="product-entry__text-link" type="button" onClick={() => onExplore(game)}>Explore {GAME_ENTRY_CONTENT[game].name} →</button>)}
-      </nav>
       <LaunchFilm />
     </div>
   );

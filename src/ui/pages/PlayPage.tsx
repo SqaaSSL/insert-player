@@ -2,15 +2,17 @@ import type { FighterGameMode } from '../../services/FighterAssetPacks.ts';
 import type { OnboardingStatus } from '../../services/Crews.ts';
 import { Button } from '../components/Button.tsx';
 import { HomeHero } from '../components/LaunchFilm.tsx';
-import { GAME_ENTRY_CONTENT, GameEntryPlayButton, GameEntryPreview, type PlayGameHandler } from './GameLandingPage.tsx';
+import { PhotoToFighterOverlay } from '../components/PhotoToFighterOverlay.tsx';
+import { GameEntryPlayButton, GameEntryPreview, type PlayGameHandler } from './GameLandingPage.tsx';
 import './product-entry.css';
 
 export interface PlayPageProps {
   onPlay: PlayGameHandler;
+  /** Kept for the router; Play is Fight-only until further notice. */
   onChooseCharacter?: () => void;
-  onExplore: (mode: FighterGameMode) => void;
+  onExplore?: (mode: FighterGameMode) => void;
   onOpenCharacters: () => void;
-  onOpenChallenges: () => void;
+  onOpenChallenges?: () => void;
   lastGame?: FighterGameMode | null;
   onboardingStatus?: OnboardingStatus | null;
   onContinueOnboarding?: () => void;
@@ -26,18 +28,18 @@ export function nextMissionTitle(status: Pick<OnboardingStatus, 'fighter' | 'deb
   return 'Build your Crew';
 }
 
-/** Play: Fight is the one big action; Aura and Rush wait below as more games. */
-export function PlayPage({ onPlay, onExplore, onOpenCharacters, onOpenChallenges, onChooseCharacter, lastGame = null, onboardingStatus, onContinueOnboarding, onPlayDebut }: PlayPageProps) {
+/** Play: the same attract-mode hero as the first visit, Fight only. */
+export function PlayPage({ onPlay, onOpenCharacters, onboardingStatus, onContinueOnboarding, onPlayDebut }: PlayPageProps) {
   return (
     <div className="product-entry product-entry--play">
       <section className="fight-home__hero fight-home__hero--attract" aria-labelledby="home-hero-title">
         <div className="fight-home__art" aria-hidden="true"><GameEntryPreview mode="fight" compact /></div>
+        <PhotoToFighterOverlay />
         <div className="fight-home__marquee">
           <HomeHero />
           <div className="fight-home__actions">
             <GameEntryPlayButton mode="fight" onPlay={onPlay} label="Fight now" />
             <p className="fight-home__coin">Insert coin · free play</p>
-            {lastGame && lastGame !== 'fight' ? <button type="button" className="product-entry__text-link" onClick={() => onPlay(lastGame)}>Continue {GAME_ENTRY_CONTENT[lastGame].name} →</button> : null}
           </div>
         </div>
       </section>
@@ -49,7 +51,6 @@ export function PlayPage({ onPlay, onExplore, onOpenCharacters, onOpenChallenges
           <p>Play one match as {onboardingStatus.fighter.name} to finish your debut.</p>
           <div className="play-debut-card__actions">
             <Button variant="primary" onClick={() => onPlayDebut(onboardingStatus.fighter!.photoHash, 'fight')}>Debut in Fight</Button>
-            <Button onClick={() => onPlayDebut(onboardingStatus.fighter!.photoHash, 'aura')}>Debut in Aura</Button>
           </div>
           {onContinueOnboarding ? (
             <button type="button" className="product-entry__text-link" onClick={onContinueOnboarding}>See my first run →</button>
@@ -64,28 +65,9 @@ export function PlayPage({ onPlay, onExplore, onOpenCharacters, onOpenChallenges
         </section>
       ) : null}
 
-      <section className="product-entry__game-list" aria-label="More games">
-        <p className="product-entry__genre">More games</p>
-        {(['aura', 'rush'] as const).map((mode) => (
-          <article className="product-entry__game-row" key={mode}>
-            <GameEntryPreview mode={mode} compact />
-            <div className="product-entry__game-row-copy">
-              <h2>{GAME_ENTRY_CONTENT[mode].name}</h2>
-              <p>{mode === 'aura' ? 'Hit the beat. Win the crowd.' : 'Clear the street with a CPU ally.'}</p>
-              <div className="product-entry__duo-links">
-                {mode === 'aura' && onChooseCharacter ? <button className="product-entry__text-link" type="button" onClick={onChooseCharacter}>Choose a character</button> : null}
-                <button className="product-entry__text-link" type="button" onClick={() => onExplore(mode)}>Explore {GAME_ENTRY_CONTENT[mode].name} →</button>
-              </div>
-            </div>
-            <GameEntryPlayButton mode={mode} onPlay={onPlay} />
-          </article>
-        ))}
-      </section>
-
       <nav className="product-entry__collection" aria-label="Your Insert Player collection">
-        <p>Your characters and rivals, all in one place.</p>
+        <p>Your fighters, all in one place.</p>
         <button className="product-entry__text-link" type="button" onClick={onOpenCharacters}>My characters →</button>
-        <button className="product-entry__text-link" type="button" onClick={onOpenChallenges}>Challenges →</button>
       </nav>
     </div>
   );
