@@ -102,6 +102,8 @@ export function buildTrialMatchData({ player, opponent }: TrialFighterPair): Tri
     p2CloudFighterId: opponent?.id ?? null,
     p1Name: player?.name ?? TRIAL_FALLBACK_PLAYER_NAME,
     p2Name: opponent?.name ?? TRIAL_FALLBACK_OPPONENT_NAME,
+    p1Line: player?.catchphrase ?? player?.arcade?.challengerLine ?? null,
+    p2Line: opponent?.catchphrase ?? opponent?.arcade?.challengerLine ?? null,
     p1PersonalityId: 'balanced',
     p2PersonalityId: opponent?.arcade?.defaultPersonality ?? 'balanced',
     stageId: resolveRosterStageThemeId({

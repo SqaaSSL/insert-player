@@ -9,6 +9,7 @@ export interface ArcadeRunPlayer {
   photoHash: string;
   cloudFighterId: string | null;
   name: string;
+  catchphrase?: string | null;
   personalityId: FighterPersonalityId;
 }
 
@@ -146,6 +147,8 @@ export function buildRungMatchData(run: ArcadeRunState): MatchSceneData {
     p2CloudFighterId: rung.fighterId,
     p1Name: run.player.name,
     p2Name: rung.name,
+    p1Line: run.player.catchphrase ?? null,
+    p2Line: rung.challengerLine,
     p1PersonalityId: run.player.personalityId,
     p2PersonalityId: rung.personalityId,
     remix: run.continuesUsed,

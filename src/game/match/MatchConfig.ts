@@ -67,6 +67,9 @@ export interface MatchSceneData {
   p2CloudFighterId?: string | null;
   p1Name?: string;
   p2Name?: string;
+  /** Each fighter's own line (catchphrase or Arcade challenger line), shown at the intro. */
+  p1Line?: string | null;
+  p2Line?: string | null;
   p1PersonalityId?: FighterPersonalityId;
   p2PersonalityId?: FighterPersonalityId;
   stageId?: StageThemeId;
@@ -285,6 +288,8 @@ export interface IntroStateDetail {
   p2Name: string;
   p1Tag: string | null;
   p2Tag: string | null;
+  p1Line?: string | null;
+  p2Line?: string | null;
   p1PhotoHash: string | null;
   p2PhotoHash: string | null;
   stageLabel: string;

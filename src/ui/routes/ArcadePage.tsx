@@ -160,6 +160,7 @@ export function ArcadePage({
     photoHash: player.photoHash,
     cloudFighterId: player.cloudFighterId,
     name: player.name,
+    catchphrase: player.line,
     personalityId: getDefaultPersonalityId(0),
   } : null, [player]);
   const availableRungs = useMemo(() => playerRunData

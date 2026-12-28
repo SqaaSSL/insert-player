@@ -93,6 +93,8 @@ export interface CloudFighter {
     canManage: boolean;
   };
   name: string;
+  /** Owner-written line shown at the fight intro. */
+  catchphrase?: string | null;
   photoHash?: string;
   qualityTier: CloudQualityTier;
   public: boolean;
@@ -779,6 +781,7 @@ export async function getCloudFighter(fighterId: string, context?: ApiRequestCon
 export async function prepareCloudFighterGeneration(
   params: {
     name: string;
+    catchphrase?: string | null;
     photoHash: string;
     originalPhoto: Blob;
   },
@@ -790,6 +793,7 @@ export async function prepareCloudFighterGeneration(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       name: params.name,
+      ...(params.catchphrase !== undefined ? { catchphrase: params.catchphrase } : {}),
       photoHash: params.photoHash,
       qualityTier: 'rookie',
     }),
@@ -913,6 +917,23 @@ export async function setCloudFighterAccess(
   return json.fighter ?? null;
 }
 
+export async function updateCloudFighterCatchphrase(
+  fighterId: string,
+  catchphrase: string | null,
+  context?: ApiRequestContext,
+): Promise<CloudFighter | null> {
+  const res = await apiFetch(`/api/fighters/${fighterId}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ catchphrase }),
+  }, context);
+  if (res.status === 401 || res.status === 404) return null;
+  if (res.status === 503) throw await cloudFighterRequestError(res, 'Cloud catchphrase update');
+  if (!res.ok) throw new Error(`Cloud catchphrase update failed (${res.status})`);
+  const json = await res.json() as { fighter?: CloudFighter };
+  return json.fighter ?? null;
+}
+
 export async function renameCloudFighter(
   fighterId: string,
   name: string,
@@ -1013,10 +1034,12 @@ export async function syncFighterToCloud(
   const targetPublic = meta.cloudPublic === true;
   const createBody: {
     name: string;
+    catchphrase?: string | null;
     photoHash: string;
     qualityTier: CloudQualityTier;
   } = {
     name: meta.characterName,
+    ...(meta.catchphrase !== undefined ? { catchphrase: meta.catchphrase } : {}),
     photoHash: meta.photoHash,
     qualityTier: tier,
   };
@@ -1411,6 +1434,7 @@ export async function downloadCloudFighterToLocal(
     crouchViewCleanBlob: existingMeta?.crouchViewCleanBlob ?? crouchViewBlob,
     noBgBlob: existingMeta?.noBgBlob ?? null,
     characterName: fighter.name,
+    catchphrase: fighter.catchphrase ?? null,
     status: remoteRosterComplete && allRemoteCurrentSpritesAvailable ? 'ready' : 'sprites_generating',
     animationsReady: Array.from(availableCurrentAnimations),
     createdAt,

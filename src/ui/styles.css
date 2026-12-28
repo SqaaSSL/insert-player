@@ -1432,6 +1432,10 @@
     @apply text-asf-red;
   }
 
+  .match-actions__line {
+    @apply w-full text-center font-sans text-[14px] italic normal-case leading-snug text-asf-gold [quotes:"“"_"”"];
+  }
+
   .rush-results {
     @apply pointer-events-auto absolute inset-0 z-50 flex items-center justify-center overflow-hidden
            p-[clamp(12px,3vw,36px)] text-asf-cream;
@@ -4916,6 +4920,11 @@
 
   .fight-intro__card--p2 .fight-intro__copy span {
     @apply text-asf-red;
+  }
+
+  .fight-intro__line {
+    @apply mt-0.5 font-sans text-[13px] italic leading-snug text-asf-cream/90 [quotes:"“"_"”"]
+           [text-shadow:0_1px_0_rgba(0,0,0,0.85)];
   }
 
   .fight-intro__vs {

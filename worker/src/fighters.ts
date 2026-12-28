@@ -73,6 +73,7 @@ const VIDEO_DENSE_PING_PONG_ANIMATIONS = new Set([
   'low_kick',
 ]);
 const MAX_FIGHTER_NAME_CHARS = 48;
+export const MAX_FIGHTER_CATCHPHRASE_CHARS = 60;
 const MAX_ARCADE_CHALLENGER_LINE_CHARS = 120;
 const MAX_ARCADE_REFERENCE_TEXT_CHARS = 240;
 const ALLOWED_UPLOAD_IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
@@ -448,6 +449,18 @@ function normalizeBoundedText(value: unknown, fallback: string, maxChars: number
   return Array.from(requested || fallback).slice(0, maxChars).join('');
 }
 
+/**
+ * Catchphrase edits: a string sets it (blank clears it), null clears it, and
+ * an absent field keeps the stored value.
+ */
+export function normalizeFighterCatchphrase(value: unknown, fallback: string | null | undefined): string | null {
+  if (value === undefined) return fallback ?? null;
+  if (value === null) return null;
+  if (typeof value !== 'string') return fallback ?? null;
+  const cleaned = Array.from(cleanFighterNameString(value)).slice(0, MAX_FIGHTER_CATCHPHRASE_CHARS).join('').trim();
+  return cleaned || null;
+}
+
 function normalizeHttpsUrl(value: unknown): string | null {
   if (value === undefined || value === null || value === '') return null;
   if (typeof value !== 'string' || value.length > 2_048) return null;
@@ -531,6 +544,7 @@ function serializeFighter(
     id: fighter.id,
     ownerUserId: fighter.owner_user_id,
     name: normalizeFighterName(fighter.name, 'Fighter'),
+    catchphrase: normalizeFighterCatchphrase(fighter.catchphrase ?? null, null),
     photoHash: fighter.photo_hash,
     qualityTier: fighter.quality_tier,
     public: Boolean(fighter.public_flag),
@@ -1418,6 +1432,7 @@ export async function shareCommunityFighterPage(
 export async function createFighter(request: Request, env: Env, auth: AuthContext): Promise<Response> {
   const body = await readJsonBody<{
     name?: string;
+    catchphrase?: string | null;
     photoHash?: string;
     qualityTier?: QualityTier;
     public?: boolean;
@@ -1437,18 +1452,21 @@ export async function createFighter(request: Request, env: Env, auth: AuthContex
     const publicFlag = await resolvePublicFlag(env, existing.id, body.public, existing.public_flag);
     if (publicFlag instanceof Response) return publicFlag;
     const nextName = normalizeFighterName(body.name, existing.name);
+    const nextCatchphrase = normalizeFighterCatchphrase(body.catchphrase, existing.catchphrase);
     const update = env.DB.prepare(`
       UPDATE fighters
-      SET name = ?, quality_tier = ?, public_flag = ?, updated_at = datetime('now')
+      SET name = ?, catchphrase = ?, quality_tier = ?, public_flag = ?, updated_at = datetime('now')
       WHERE id = ? AND owner_user_id = ?
-        AND (name <> ? OR quality_tier <> ? OR public_flag <> ?)
+        AND (name <> ? OR catchphrase IS NOT ? OR quality_tier <> ? OR public_flag <> ?)
     `).bind(
       nextName,
+      nextCatchphrase,
       nextTier,
       publicFlag,
       existing.id,
       auth.userId,
       nextName,
+      nextCatchphrase,
       nextTier,
       publicFlag,
     );
@@ -1472,12 +1490,13 @@ export async function createFighter(request: Request, env: Env, auth: AuthContex
 
   const fighterId = generateId();
   const create = env.DB.prepare(`
-    INSERT INTO fighters (id, owner_user_id, name, photo_hash, quality_tier, public_flag)
-    VALUES (?, ?, ?, ?, ?, ?)
+    INSERT INTO fighters (id, owner_user_id, name, catchphrase, photo_hash, quality_tier, public_flag)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
   `).bind(
     fighterId,
     auth.userId,
     requestedName,
+    normalizeFighterCatchphrase(body.catchphrase, null),
     photoHash,
     requestedTier,
     body.public ? 1 : 0,
@@ -1590,19 +1609,21 @@ export async function patchFighter(
 
   const body = await readJsonBody<{
     name?: string;
+    catchphrase?: string | null;
     public?: boolean;
     qualityTier?: QualityTier;
   }>(request, MAX_FIGHTER_JSON_BODY_BYTES);
   const name = normalizeFighterName(body.name, fighter.name);
+  const catchphrase = normalizeFighterCatchphrase(body.catchphrase, fighter.catchphrase);
   const qualityTier = body.qualityTier ? maxTier(fighter.quality_tier, normalizeQualityTier(body.qualityTier)) : fighter.quality_tier;
   const publicFlag = await resolvePublicFlag(env, fighterId, body.public, fighter.public_flag);
   if (publicFlag instanceof Response) return publicFlag;
 
   const update = env.DB.prepare(`
     UPDATE fighters
-    SET name = ?, quality_tier = ?, public_flag = ?, updated_at = datetime('now')
+    SET name = ?, catchphrase = ?, quality_tier = ?, public_flag = ?, updated_at = datetime('now')
     WHERE id = ? AND owner_user_id = ?
-  `).bind(name, qualityTier, publicFlag, fighterId, auth.userId);
+  `).bind(name, catchphrase, qualityTier, publicFlag, fighterId, auth.userId);
   if (typeof body.public === 'boolean') {
     await env.DB.batch([
       update,
