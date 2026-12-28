@@ -121,6 +121,8 @@ export interface RosterFighterEntry {
   previewBlob: Blob | null;
   previewUrl: string | null;
   challengerLine: string | null;
+  /** The fighter's own line for the intro: the owner's catchphrase, else the Arcade challenger line. */
+  line: string | null;
   defaultPersonality: FighterPersonalityId | null;
   arcadeSlug: string | null;
   meta: CachedMeta | null;
@@ -275,6 +277,7 @@ function localRosterEntry(meta: CachedMeta): RosterFighterEntry {
     previewBlob: getPreviewBlob(meta),
     previewUrl: null,
     challengerLine: null,
+    line: meta.catchphrase ?? null,
     defaultPersonality: null,
     arcadeSlug: cachedArcadeSlug(meta.photoHash),
     meta,
@@ -303,6 +306,7 @@ function arcadeRosterEntry(fighter: CloudFighter): RosterFighterEntry {
     previewBlob: null,
     previewUrl: cloudPreviewUrl(fighter),
     challengerLine: fighter.arcade?.challengerLine ?? null,
+    line: fighter.catchphrase ?? fighter.arcade?.challengerLine ?? null,
     defaultPersonality: fighter.arcade?.defaultPersonality ?? null,
     arcadeSlug: fighter.arcade?.slug ?? null,
     meta: null,
@@ -1024,6 +1028,8 @@ export function RosterPage({ authStatus, authSessionKey, mode, onBack, onCreateF
         p2CloudFighterId: selectedP2.cloudFighterId,
         p1Name: selectedP1.name,
         p2Name: selectedP2.name,
+        p1Line: selectedP1.line,
+        p2Line: selectedP2.line,
         p1PersonalityId: isCpuRosterSlot(mode, 'p1') ? selectedP1Personality : undefined,
         p2PersonalityId: isCpuRosterSlot(mode, 'p2') ? selectedP2Personality : undefined,
         rushDifficulty: mode === 'rush' ? rushDifficulty : undefined,

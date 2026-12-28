@@ -14,6 +14,7 @@ import {
   deleteCharacter,
   renameCachedStageBackground,
   renameCharacter,
+  setCharacterCatchphrase,
   type CachedIntro,
   type CachedMeta,
   type CachedSprite,
@@ -90,6 +91,7 @@ import {
   getCloudFighter,
   listArcadeFighters,
   renameCloudFighter,
+  updateCloudFighterCatchphrase,
   setCloudFighterAccess,
   syncCloudFightersToLocal,
   syncFighterToCloud,
@@ -220,7 +222,7 @@ export function GalleryPage({
     variant?: 'primary' | 'danger';
     onConfirm: () => void;
   } | null>(null);
-  const [renameRequest, setRenameRequest] = useState<{ kind: 'fighter' | 'stage'; current: string } | null>(null);
+  const [renameRequest, setRenameRequest] = useState<{ kind: 'fighter' | 'stage' | 'catchphrase'; current: string } | null>(null);
   const [renameDraft, setRenameDraft] = useState('');
   const [shareLinkUrl, setShareLinkUrl] = useState<string | null>(null);
   const [shareLinkError, setShareLinkError] = useState<string | null>(null);
@@ -1302,6 +1304,32 @@ export function GalleryPage({
     setRenameRequest({ kind: 'fighter', current: meta.characterName });
   };
 
+  const editCatchphrase = () => {
+    if (!meta || !ownerActionsReady) return;
+    setRenameDraft(meta.catchphrase ?? '');
+    setRenameRequest({ kind: 'catchphrase', current: meta.catchphrase ?? '' });
+  };
+
+  const executeEditCatchphrase = async (next: string) => {
+    if (!meta || !ownerActionsReady) return;
+    const catchphrase = next.trim() || null;
+    if (catchphrase === (meta.catchphrase ?? null)) return;
+    setBusy(true);
+    setStatus('Saving catchphrase...');
+    try {
+      if (meta.cloudFighterId) {
+        await updateCloudFighterCatchphrase(meta.cloudFighterId, catchphrase, captureApiRequestContext());
+      }
+      await setCharacterCatchphrase(meta.photoHash, catchphrase);
+      await refreshCurrent();
+      setStatus(catchphrase ? 'Catchphrase saved' : 'Catchphrase cleared');
+    } catch (err: any) {
+      setStatus(err?.message ? `Catchphrase not saved: ${err.message}` : 'Catchphrase not saved');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const executeRenameFighter = async (nextName: string) => {
     if (!meta || !ownerActionsReady) return;
     if (!nextName.trim() || nextName.trim() === meta.characterName) return;
@@ -2108,6 +2136,9 @@ export function GalleryPage({
                   <Button variant="ghost" disabled={currentFighterActionBusy} onClick={() => renameFighter()}>
                     Rename
                   </Button>
+                  <Button variant="ghost" disabled={currentFighterActionBusy} onClick={() => editCatchphrase()}>
+                    Catchphrase
+                  </Button>
                   <Button variant="danger" disabled={currentFighterActionBusy} onClick={() => deleteFighter()}>
                     Delete
                   </Button>
@@ -2277,7 +2308,7 @@ export function GalleryPage({
 
       {renameRequest ? (
         <Modal
-          title={renameRequest.kind === 'fighter' ? 'Rename Fighter' : 'Rename Stage'}
+          title={renameRequest.kind === 'fighter' ? 'Rename Fighter' : renameRequest.kind === 'catchphrase' ? 'Fighter Catchphrase' : 'Rename Stage'}
           onClose={() => setRenameRequest(null)}
         >
           <form
@@ -2287,22 +2318,24 @@ export function GalleryPage({
               const request = renameRequest;
               setRenameRequest(null);
               if (request.kind === 'fighter') void executeRenameFighter(renameDraft);
+              else if (request.kind === 'catchphrase') void executeEditCatchphrase(renameDraft);
               else void executeRenameStage(renameDraft);
             }}
           >
             <label className="create-form__field">
-              <span>{renameRequest.kind === 'fighter' ? 'Fighter Name' : 'Stage Name'}</span>
+              <span>{renameRequest.kind === 'fighter' ? 'Fighter Name' : renameRequest.kind === 'catchphrase' ? 'Catchphrase · shown at the fight intro' : 'Stage Name'}</span>
               <input
                 type="text"
                 value={renameDraft}
-                maxLength={48}
+                maxLength={renameRequest.kind === 'catchphrase' ? 60 : 48}
+                placeholder={renameRequest.kind === 'catchphrase' ? 'Leave empty to clear it' : undefined}
                 onChange={(event) => setRenameDraft(event.target.value)}
               />
             </label>
             <div className="asf-modal__actions">
               <Button onClick={() => setRenameRequest(null)}>Cancel</Button>
-              <Button variant="primary" type="submit" disabled={!renameDraft.trim()}>
-                Save Name
+              <Button variant="primary" type="submit" disabled={renameRequest.kind !== 'catchphrase' && !renameDraft.trim()}>
+                {renameRequest.kind === 'catchphrase' ? 'Save Catchphrase' : 'Save Name'}
               </Button>
             </div>
           </form>

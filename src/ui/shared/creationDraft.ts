@@ -7,6 +7,7 @@ export interface CreationDraft {
   file: Blob;
   fileName: string;
   name: string;
+  catchphrase?: string;
   tier: QualityTier;
   creationPackage: GenerationPackage;
   creationFlow?: CreationFlow;
@@ -80,7 +81,11 @@ export async function readCreationDraft(scope: string): Promise<CreationDraft | 
     await clearCreationDraft(scope);
     return null;
   }
-  return { ...draft, isPublicFigure: normalizePublicFigureDeclaration(draft.isPublicFigure) };
+  return {
+    ...draft,
+    catchphrase: typeof draft.catchphrase === 'string' ? draft.catchphrase : undefined,
+    isPublicFigure: normalizePublicFigureDeclaration(draft.isPublicFigure),
+  };
 }
 
 export async function clearCreationDraft(scope: string): Promise<void> {

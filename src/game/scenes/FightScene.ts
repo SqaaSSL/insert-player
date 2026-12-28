@@ -175,6 +175,8 @@ export class FightScene extends Phaser.Scene {
   private matchActionCommitted = false;
   private waitingForMatchInput = false;
   private p1PhotoHash: string | null = null;
+  private p1Line: string | null = null;
+  private p2Line: string | null = null;
   private p2PhotoHash: string | null = null;
   private p1CloudFighterId: string | null = null;
   private p2CloudFighterId: string | null = null;
@@ -247,6 +249,8 @@ export class FightScene extends Phaser.Scene {
     this.cpuVsCpu = data.cpuVsCpu === true;
     this.isVsAI = data.vsAI !== false || this.cpuVsCpu;
     this.p1PhotoHash = data.p1PhotoHash ?? null;
+    this.p1Line = data.p1Line?.trim() || null;
+    this.p2Line = data.p2Line?.trim() || null;
     this.p2PhotoHash = data.p2PhotoHash ?? null;
     this.p1CloudFighterId = data.p1CloudFighterId ?? null;
     this.p2CloudFighterId = data.p2CloudFighterId ?? null;
@@ -2086,6 +2090,8 @@ export class FightScene extends Phaser.Scene {
         p2Name: this.p2.name,
         p1Tag: this.p1DisplayTag || "CHALLENGER",
         p2Tag: this.p2DisplayTag || (this.isVsAI ? "CPU" : "RIVAL"),
+        p1Line: this.p1Line,
+        p2Line: this.p2Line,
         p1PhotoHash: this.p1PhotoHash,
         p2PhotoHash: this.p2PhotoHash,
         stageLabel: this.stageDisplayLabel,

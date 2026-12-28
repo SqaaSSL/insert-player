@@ -156,6 +156,8 @@ export interface Fighter {
   id: string;
   owner_user_id: string;
   name: string;
+  /** Owner-written line shown at the fight intro. Null when unset. */
+  catchphrase?: string | null;
   photo_hash: string;
   quality_tier: QualityTier;
   public_flag: number;
