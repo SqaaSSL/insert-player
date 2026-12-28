@@ -1,6 +1,6 @@
 import type { FighterGameMode } from '../../services/FighterAssetPacks.ts';
 import { GameplayEntryPreview } from '../components/GameplayEntryPreview.tsx';
-import { HOME_CLAIM, HOME_HEADLINE } from '../components/LaunchFilm.tsx';
+import { HOME_CLAIM, HOME_HEADLINE, LaunchFilm } from '../components/LaunchFilm.tsx';
 import { GameEntryPlayButton, type PlayGameHandler } from './GameLandingPage.tsx';
 import './product-entry.css';
 
@@ -14,25 +14,29 @@ export interface FirstRunPageProps {
 }
 
 /**
- * First visit: one headline, the real Fight gameplay and one button that
- * starts a round. Everything else (Aura, Rush, sign in) is a text link below.
+ * First visit, attract mode: the real Fight gameplay fills the screen, the
+ * marquee sits over it, and one button starts a round. Everything else
+ * (Aura, Rush, sign in, the film) waits below.
  */
 export function FirstRunPage({ onPlay, onSkip, onExplore, onSignIn }: FirstRunPageProps) {
   return (
     <div className="product-entry product-entry--first-run fight-home">
-      <section className="fight-home__hero" aria-labelledby="home-hero-title">
-        <div className="fight-home__copy">
-          <p className="product-entry__genre">Insert Player</p>
-          <h1 id="home-hero-title">{HOME_HEADLINE}</h1>
-          <p className="home-hero__claim">{HOME_CLAIM}</p>
-        </div>
-        <div className="fight-home__art">
+      <section className="fight-home__hero fight-home__hero--attract" aria-labelledby="home-hero-title">
+        <div className="fight-home__art" aria-hidden="true">
           <GameplayEntryPreview mode="fight" compact />
         </div>
-        <div className="fight-home__actions">
-          <GameEntryPlayButton mode="fight" onPlay={onPlay} label="Fight now" />
-          <p className="product-entry__play-hint">Free · ready-made fighters · no account</p>
-          <button type="button" className="product-entry__text-link" onClick={onSkip}>Skip the round · Create my fighter</button>
+        <span className="fight-home__freeplay" aria-hidden="true">Free play</span>
+        <div className="fight-home__marquee">
+          <div className="fight-home__copy">
+            <p className="product-entry__genre">Insert Player</p>
+            <h1 id="home-hero-title">{HOME_HEADLINE}</h1>
+            <p className="home-hero__claim">{HOME_CLAIM}</p>
+          </div>
+          <div className="fight-home__actions">
+            <GameEntryPlayButton mode="fight" onPlay={onPlay} label="Fight now" />
+            <p className="fight-home__coin">Insert coin · free · no account</p>
+            <button type="button" className="product-entry__text-link" onClick={onSkip}>Skip the round · Create my fighter</button>
+          </div>
         </div>
       </section>
 
@@ -42,6 +46,7 @@ export function FirstRunPage({ onPlay, onSkip, onExplore, onSignIn }: FirstRunPa
         <button className="product-entry__text-link" type="button" onClick={() => onExplore('rush')}>Rush · Beta →</button>
         {onSignIn ? <button className="product-entry__text-link" type="button" onClick={onSignIn}>Already a player? Sign in</button> : null}
       </nav>
+      <LaunchFilm />
     </div>
   );
 }

@@ -488,3 +488,110 @@
     @apply flex;
   }
 }
+
+/* Attract mode: the gameplay loop fills the hero like a cabinet left running.
+   Scanlines and a bottom gradient keep the marquee readable; the button glows
+   like a coin slot. Motion stops under prefers-reduced-motion. */
+@keyframes fight-home-glow {
+  0%, 100% { box-shadow: 0 0 14px rgba(255, 42, 42, 0.55), 0 0 36px rgba(255, 42, 42, 0.25); }
+  50% { box-shadow: 0 0 26px rgba(255, 42, 42, 0.95), 0 0 64px rgba(255, 42, 42, 0.45); }
+}
+@keyframes fight-home-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+.fight-home__hero--attract {
+  @apply relative isolate flex min-h-[min(82svh,720px)] flex-col justify-end overflow-hidden rounded-[8px] border border-asf-line-strong bg-black p-0
+         shadow-[0_0_0_1px_rgba(0,0,0,0.8),0_0_40px_rgba(255,42,42,0.12),0_0_80px_rgba(80,160,255,0.08)];
+}
+.fight-home__hero--attract .fight-home__art {
+  @apply absolute inset-0 col-auto row-auto self-auto;
+}
+.fight-home__hero--attract .fight-home__art .product-entry__preview.is-compact {
+  @apply aspect-auto h-full w-full min-h-0 rounded-none;
+}
+.fight-home__hero--attract .combat-entry-preview__viewport video {
+  object-fit: cover;
+  object-position: 68% 40%;
+}
+.fight-home__hero--attract .combat-entry-preview.is-compact .combat-entry-preview__controls {
+  @apply right-3 top-3 bottom-auto;
+}
+.fight-home__hero--attract::before {
+  content: '';
+  @apply pointer-events-none absolute inset-0 z-[1] opacity-35 mix-blend-multiply;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.55) 3px, rgba(0, 0, 0, 0.55) 4px);
+}
+.fight-home__hero--attract::after {
+  content: '';
+  @apply pointer-events-none absolute inset-0 z-[2];
+  background:
+    linear-gradient(to top, rgba(5, 5, 7, 0.97) 0%, rgba(5, 5, 7, 0.86) 32%, rgba(5, 5, 7, 0.35) 58%, rgba(5, 5, 7, 0) 80%),
+    radial-gradient(120% 70% at 50% 110%, rgba(255, 42, 42, 0.22), transparent 60%);
+}
+.fight-home__freeplay {
+  @apply absolute left-4 top-3 z-[3] font-arcade text-[10px] uppercase tracking-[0.2em] text-asf-red
+         [text-shadow:0_0_8px_rgba(255,42,42,0.9)] animate-[fight-home-blink_1.1s_steps(1)_infinite];
+}
+.fight-home__marquee {
+  @apply relative z-[3] flex w-full max-w-[640px] flex-col gap-4 p-8 pt-24;
+}
+.fight-home__hero--attract .fight-home__copy,
+.fight-home__hero--attract .home-hero {
+  @apply col-auto row-auto self-auto;
+}
+.fight-home__hero--attract .product-entry__genre {
+  @apply mb-2 font-arcade text-[10px] uppercase tracking-[0.2em] text-asf-gold/80;
+}
+.fight-home__hero--attract .fight-home__copy h1,
+.fight-home__hero--attract .home-hero h1 {
+  @apply max-w-[14ch] text-[clamp(32px,4.4vw,56px)] leading-[1.08] text-asf-gold
+         [text-shadow:0_0_6px_rgba(255,214,90,0.75),0_0_22px_rgba(255,42,42,0.55),0_4px_0_rgba(0,0,0,0.9)];
+}
+.fight-home__hero--attract .home-hero__claim {
+  @apply mt-2 text-lg text-asf-cream [text-shadow:0_2px_0_rgba(0,0,0,0.9)];
+}
+.fight-home__hero--attract .fight-home__actions {
+  @apply col-auto row-auto flex flex-col items-start gap-2 self-auto;
+}
+.fight-home__hero--attract .fight-home__actions .asf-btn--primary {
+  @apply min-h-16 px-9 text-[14px] animate-[fight-home-glow_1.8s_ease-in-out_infinite];
+}
+.fight-home__coin {
+  @apply mb-0 mt-1 font-arcade text-[10px] uppercase tracking-[0.18em] text-asf-gold
+         [text-shadow:0_0_8px_rgba(255,214,90,0.6)] animate-[fight-home-blink_1.3s_steps(1)_infinite];
+}
+.fight-home__hero--attract .product-entry__text-link {
+  @apply text-asf-cream decoration-asf-cream/40 hover:text-asf-gold;
+}
+@media (max-width: 780px) {
+  .fight-home__hero--attract {
+    @apply min-h-[min(88svh,680px)] rounded-[6px];
+  }
+  .fight-home__marquee {
+    @apply gap-3 p-4 pb-5 pt-28;
+  }
+  .fight-home__hero--attract .fight-home__copy h1,
+  .fight-home__hero--attract .home-hero h1 {
+    @apply text-[32px];
+  }
+  .fight-home__hero--attract .home-hero__claim {
+    @apply text-base;
+  }
+  .fight-home__hero--attract .fight-home__actions {
+    @apply items-stretch;
+  }
+  .fight-home__coin {
+    @apply text-center;
+  }
+  .fight-home__hero--attract .combat-entry-preview__viewport video {
+    object-position: 50% 30%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fight-home__freeplay,
+  .fight-home__coin,
+  .fight-home__hero--attract .fight-home__actions .asf-btn--primary {
+    @apply animate-none;
+  }
+}

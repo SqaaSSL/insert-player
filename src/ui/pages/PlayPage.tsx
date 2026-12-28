@@ -30,13 +30,15 @@ export function nextMissionTitle(status: Pick<OnboardingStatus, 'fighter' | 'deb
 export function PlayPage({ onPlay, onExplore, onOpenCharacters, onOpenChallenges, onChooseCharacter, lastGame = null, onboardingStatus, onContinueOnboarding, onPlayDebut }: PlayPageProps) {
   return (
     <div className="product-entry product-entry--play">
-      <section className="fight-home__hero fight-home__hero--play" aria-labelledby="home-hero-title">
-        <HomeHero />
-        <div className="fight-home__art"><GameEntryPreview mode="fight" compact /></div>
-        <div className="fight-home__actions">
-          <GameEntryPlayButton mode="fight" onPlay={onPlay} label="Fight now" />
-          <p className="product-entry__play-hint">{GAME_ENTRY_CONTENT.fight.playHint}</p>
-          {lastGame && lastGame !== 'fight' ? <button type="button" className="product-entry__text-link" onClick={() => onPlay(lastGame)}>Continue {GAME_ENTRY_CONTENT[lastGame].name} →</button> : null}
+      <section className="fight-home__hero fight-home__hero--attract" aria-labelledby="home-hero-title">
+        <div className="fight-home__art" aria-hidden="true"><GameEntryPreview mode="fight" compact /></div>
+        <div className="fight-home__marquee">
+          <HomeHero />
+          <div className="fight-home__actions">
+            <GameEntryPlayButton mode="fight" onPlay={onPlay} label="Fight now" />
+            <p className="fight-home__coin">Insert coin · free play</p>
+            {lastGame && lastGame !== 'fight' ? <button type="button" className="product-entry__text-link" onClick={() => onPlay(lastGame)}>Continue {GAME_ENTRY_CONTENT[lastGame].name} →</button> : null}
+          </div>
         </div>
       </section>
 

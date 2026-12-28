@@ -30,8 +30,13 @@ describe('first run entry', () => {
     expect(markup).toContain('Aura · rhythm duel →');
     expect(markup).toContain('Rush · Beta →');
     expect(markup).not.toContain('product-entry__preview--aura');
-    expect(markup).not.toContain('<video');
+    // The launch film waits below the fold, after the other games.
+    expect(markup.indexOf('More games')).toBeLessThan(markup.indexOf('product-entry__film'));
     expect(markup).not.toContain('Insert yourself into the game.');
+    // Attract mode: gameplay behind the marquee, coin-slot copy under the button.
+    expect(markup).toContain('fight-home__hero--attract');
+    expect(markup.indexOf('product-entry__preview--fight')).toBeLessThan(markup.indexOf('fight-home__marquee'));
+    expect(markup).toContain('Insert coin');
     // The only primary button is the Fight round; nothing else competes above the fold.
     expect(markup.match(/asf-btn--primary/g)).toHaveLength(1);
   });
