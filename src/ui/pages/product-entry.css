@@ -169,20 +169,6 @@
 .product-entry__error {
   @apply mb-0 mt-3 max-w-[44ch] break-words text-sm text-asf-warn;
 }
-/* First run: the two headline games as equals, before any account or upload. */
-.first-run__hero {
-  @apply rounded-[6px] border border-asf-line bg-asf-bg-1 px-6 pb-6 pt-8;
-}
-.first-run__hero h1 {
-  @apply mb-0 mt-0 text-[clamp(28px,4vw,48px)] leading-[1.15] tracking-normal text-asf-gold [text-wrap:balance];
-}
-.first-run__hero .product-entry__promise {
-  @apply max-w-[62ch] text-lg font-medium text-asf-text [text-wrap:pretty];
-}
-.first-run__hero .trial-game-choice {
-  @apply mb-0 mt-6;
-}
-
 /* Guest onboarding: plain steps instead of mission jargon. */
 .product-entry__steps {
   @apply my-0 list-none space-y-3 p-0 text-sm leading-relaxed text-asf-muted;
@@ -205,28 +191,6 @@
   @apply text-asf-text;
 }
 
-/* Play: Aura and Fight side by side with the same weight. */
-.product-entry__duo {
-  @apply grid grid-cols-2 gap-5;
-}
-.product-entry__duo-card {
-  @apply flex min-w-0 flex-col overflow-hidden rounded-[6px] border border-asf-line bg-asf-bg-1;
-}
-.product-entry__duo-art .product-entry__preview.is-compact {
-  @apply aspect-[16/9] h-auto min-h-0 rounded-none;
-}
-.product-entry__duo-copy {
-  @apply flex flex-1 flex-col px-5 pb-5 pt-4;
-}
-.product-entry__duo-copy h2 {
-  @apply mb-0 mt-0 text-[clamp(24px,3vw,36px)] leading-[1.2] text-asf-gold;
-}
-.product-entry__duo-copy .product-entry__promise {
-  @apply mb-4 mt-2 text-lg;
-}
-.product-entry__duo-copy .product-entry__play-action .asf-btn {
-  @apply w-full;
-}
 .product-entry__duo-links {
   @apply mt-1 flex flex-wrap gap-x-5;
 }
@@ -289,15 +253,6 @@
   }
   .product-entry__identity {
     @apply grid-cols-1 gap-6;
-  }
-  .product-entry__duo {
-    @apply grid-cols-1 gap-4;
-  }
-  .first-run__hero {
-    @apply px-4 pb-4 pt-5;
-  }
-  .first-run__hero .product-entry__promise {
-    @apply text-base;
   }
   .product-entry__collection p,
   .product-entry__other-games > span {
@@ -450,9 +405,9 @@
   @apply flex flex-wrap gap-2 [&>*]:flex-[1_1_160px];
 }
 
-/* Home hero: what Insert Player is, the film, one way in. First on both home pages. */
+/* Home hero copy: what Insert Player is. Placed by .fight-home__hero. */
 .home-hero {
-  @apply mb-8 flex flex-col gap-4;
+  @apply flex flex-col gap-3;
 }
 .home-hero h1 {
   @apply m-0 max-w-[18ch] text-[clamp(26px,6vw,48px)] leading-[1.15] text-asf-gold [text-wrap:balance];
@@ -460,13 +415,76 @@
 .home-hero__claim {
   @apply m-0 max-w-[60ch] text-base leading-relaxed text-asf-text [text-wrap:pretty];
 }
-.home-hero__video {
-  @apply block aspect-video h-auto w-full rounded-[6px] bg-black
-         focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-asf-gold;
-}
 .home-hero__actions {
   @apply flex flex-col items-stretch gap-2 sm:flex-row sm:items-center;
 }
 .home-hero__actions .asf-btn {
   @apply w-full sm:w-auto;
+}
+
+/* Fight-first home: one headline, the real Fight gameplay, one button.
+   Desktop: copy and the button on the left, gameplay on the right.
+   Phones: headline, gameplay, button, in that order, all above the fold. */
+.fight-home__hero {
+  @apply grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] grid-rows-[auto_auto] items-center gap-x-8 gap-y-4 overflow-hidden rounded-[6px] border border-asf-line bg-asf-bg-1 p-8;
+}
+.fight-home__copy,
+.fight-home__hero .home-hero {
+  @apply col-start-1 row-start-1 min-w-0 self-end;
+}
+.fight-home__copy .product-entry__genre,
+.fight-home__hero .home-hero .product-entry__genre {
+  @apply mb-3;
+}
+.fight-home__copy h1,
+.fight-home__hero .home-hero h1 {
+  @apply m-0 max-w-[15ch] text-[clamp(30px,3.4vw,44px)] leading-[1.15] text-asf-gold [text-wrap:balance];
+}
+.fight-home__hero .home-hero__claim {
+  @apply mt-3 text-lg;
+}
+.fight-home__art {
+  @apply col-start-2 row-start-1 row-span-2 min-w-0 self-center;
+}
+.fight-home__art .product-entry__preview.is-compact {
+  @apply aspect-[16/9] h-auto min-h-0 rounded-[4px];
+}
+.fight-home__actions {
+  @apply col-start-1 row-start-2 flex flex-col items-start gap-1 self-start;
+}
+.fight-home__actions .product-entry__play-action .asf-btn {
+  @apply min-h-14 px-7 text-[13px];
+}
+.fight-home__actions .product-entry__play-hint {
+  @apply mb-0 mt-2;
+}
+@media (max-width: 780px) {
+  .fight-home__hero {
+    @apply grid-cols-1 grid-rows-none gap-y-4 p-4 pt-5;
+  }
+  .fight-home__copy,
+  .fight-home__hero .home-hero,
+  .fight-home__art,
+  .fight-home__actions {
+    @apply col-start-auto row-start-auto row-span-1 self-auto;
+  }
+  .fight-home__copy h1,
+  .fight-home__hero .home-hero h1 {
+    @apply text-[30px];
+  }
+  .fight-home__hero .home-hero__claim {
+    @apply mt-2 text-base;
+  }
+  .fight-home__actions {
+    @apply items-stretch;
+  }
+  .fight-home__actions .product-entry__play-action .asf-btn {
+    @apply w-full;
+  }
+  .fight-home__actions .product-entry__play-hint {
+    @apply text-center;
+  }
+  .fight-home__actions > .product-entry__text-link {
+    @apply flex;
+  }
 }

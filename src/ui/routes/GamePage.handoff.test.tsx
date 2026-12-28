@@ -43,6 +43,7 @@ import { BATTLE_CAPTURE_EVENT } from '../../game/match/BattleCapture.ts';
 import { GamePage } from './GamePage.tsx';
 import { FightLoadingCurtain } from '../components/FightLoadingCurtain.tsx';
 import { AuraBattleResults } from '../components/AuraBattleResults.tsx';
+import { ChallengeFriendShare } from '../components/ChallengeFriendShare.tsx';
 import { AuraOnboardingHint } from '../components/AuraOnboardingHint.tsx';
 import { AuraStartReady } from '../components/AuraStartReady.tsx';
 import { CombatStartReady } from '../components/CombatStartReady.tsx';
@@ -135,10 +136,10 @@ describe('combat cabinet start', () => {
       expect(localStorage.setItem).toHaveBeenCalledWith('asf:onboarding:trial-completed', expect.any(String));
       expect(find(node => node.props?.['aria-label'] === 'Free round complete')).toBeTruthy();
       expect(find(node => node.props?.onClick === props.onCreateFighter)).toBeTruthy();
-      const tryAura = find(node => node.type === 'button' && node.props.children === 'Try Aura');
-      expect(tryAura).toBeTruthy();
-      tryAura.props.onClick();
-      expect(props.onTryGame).toHaveBeenCalledWith('aura');
+      expect(find(node => node.type === ChallengeFriendShare)?.props).toMatchObject({ won: true });
+      expect(find(node => node.type === 'button' && node.props.children === 'Fight Again')).toBeTruthy();
+      expect(find(node => node.type === 'button' && node.props.children === 'Try Aura')).toBeUndefined();
+      expect(find(node => node.type === 'button' && node.props.children === 'Explore Arcade')).toBeUndefined();
     } else {
       expect(localStorage.setItem).not.toHaveBeenCalledWith('asf:onboarding:trial-completed', expect.any(String));
     }
@@ -195,7 +196,7 @@ beforeEach(() => {
   vi.stubGlobal('window', viewport);
   vi.stubGlobal('screen', { orientation: { lock: vi.fn(), unlock: vi.fn() } });
   vi.stubGlobal('document', { fullscreenElement: null });
-  props = { launchTarget: { sceneKey: 'AuraScene', data: {} }, onComplete: vi.fn(), onExit: vi.fn(), onCreateFighter: vi.fn(), onOpenArcade: vi.fn() };
+  props = { launchTarget: { sceneKey: 'AuraScene', data: {} }, onComplete: vi.fn(), onExit: vi.fn(), onCreateFighter: vi.fn() };
   starts = [];
   viewport.addEventListener(AURA_PRESENTATION_START_EVENT, event => {
     // This catches starting from the hide timer before React's next commit.

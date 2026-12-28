@@ -43,6 +43,7 @@ import { RushRunResults } from '../components/RushRunResults.tsx';
 import { RushCompanionOrders } from '../components/RushCompanionOrders.tsx';
 import { getRushDifficulty, type RushCompanionOrder } from '../../game/brawl/RushConfig.ts';
 import { FightResultShare } from '../components/FightResultShare.tsx';
+import { ChallengeFriendShare } from '../components/ChallengeFriendShare.tsx';
 import { AuraControls } from '../components/AuraControls.tsx';
 import { AuraBattleResults } from '../components/AuraBattleResults.tsx';
 import { AuraOnboardingHint } from '../components/AuraOnboardingHint.tsx';
@@ -98,7 +99,6 @@ interface GamePageProps extends Partial<AuthRouteState> {
   onContinueOnboarding?: () => void;
   /** Records the first match with an owned Rookie, in Aura or Fight. */
   onDebutComplete?: (fighterId: string) => Promise<void>;
-  onOpenArcade: () => void;
   ladder?: LadderContext | null;
 }
 
@@ -130,7 +130,6 @@ export function GamePage({
   onTryGame,
   onContinueOnboarding,
   onDebutComplete,
-  onOpenArcade,
   ladder,
   authStatus = 'local',
   authSessionKey = 'local',
@@ -931,9 +930,9 @@ export function GamePage({
           <span className="match-actions__label">
             {winnerSlot === 'p1'
               ? `You won with ${trialPlayerName}.`
-              : `${trialPlayerName} was the demo. Your fighter is next.`}
+              : `${trialPlayerName} lost this one. Your turn.`}
           </span>
-          <span className="match-actions__copy">Create your Rookie, make yourself playable, and enter the Arcade.</span>
+          <span className="match-actions__copy">Now put yourself in. One photo, one minute, every move.</span>
           <button
             ref={trialPrimaryActionRef}
             type="button"
@@ -942,16 +941,9 @@ export function GamePage({
           >
             Create My Fighter
           </button>
-          {onTryGame ? (
-            <button type="button" className="match-actions__button" onClick={() => void onTryGame('aura')}>
-              Try Aura
-            </button>
-          ) : null}
+          <ChallengeFriendShare fighterName={trialPlayerName} won={winnerSlot === 'p1'} />
           <button type="button" className="match-actions__button" onClick={() => chooseMatchAction('run_it_back')}>
-            Play Again
-          </button>
-          <button type="button" className="match-actions__button" onClick={onOpenArcade}>
-            Explore Arcade
+            Fight Again
           </button>
           {finisher}
         </div>

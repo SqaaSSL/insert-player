@@ -30,9 +30,9 @@ describe('ready Aura character discovery', () => {
   it('makes the same ready roster discoverable from Play without replacing quickplay', () => {
     const html = renderToStaticMarkup(<PlayPage onPlay={vi.fn()} onExplore={vi.fn()} onChooseCharacter={vi.fn()}
       onOpenCharacters={vi.fn()} onOpenChallenges={vi.fn()} />);
-    expect(html.indexOf('Play Aura')).toBeLessThan(html.indexOf('Choose a character'));
+    expect(html.indexOf('Fight now')).toBeLessThan(html.indexOf('Choose a character'));
+    expect(html).toContain('Play Aura');
     expect(html).toContain('My characters');
-    expect(html).toContain('Explore Fight');
   });
   it('does not advertise Aura characters on Fight or Rush entries', () => {
     for (const mode of ['fight', 'rush'] as const) {
