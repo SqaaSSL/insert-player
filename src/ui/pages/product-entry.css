@@ -501,7 +501,7 @@
   50%, 100% { opacity: 0.25; }
 }
 .fight-home__hero--attract {
-  @apply relative isolate flex min-h-[min(82svh,720px)] flex-col justify-end overflow-hidden rounded-[8px] border border-asf-line-strong bg-black p-0
+  @apply relative isolate flex min-h-[min(82svh,720px)] flex-col items-start justify-end overflow-hidden rounded-[8px] border border-asf-line-strong bg-black p-0
          shadow-[0_0_0_1px_rgba(0,0,0,0.8),0_0_40px_rgba(255,42,42,0.12),0_0_80px_rgba(80,160,255,0.08)];
 }
 .fight-home__hero--attract .fight-home__art {
@@ -512,7 +512,7 @@
 }
 .fight-home__hero--attract .combat-entry-preview__viewport video {
   object-fit: cover;
-  object-position: 68% 40%;
+  object-position: 60% 40%;
 }
 .fight-home__hero--attract .combat-entry-preview.is-compact .combat-entry-preview__controls {
   @apply right-3 top-3 bottom-auto;
