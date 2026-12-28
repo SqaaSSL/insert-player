@@ -28,6 +28,7 @@ const SCHEMA = `
     id TEXT PRIMARY KEY,
     owner_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     name TEXT NOT NULL DEFAULT 'Fighter',
+    catchphrase TEXT,
     photo_hash TEXT NOT NULL,
     quality_tier TEXT NOT NULL DEFAULT 'contender',
     public_flag INTEGER NOT NULL DEFAULT 0,
