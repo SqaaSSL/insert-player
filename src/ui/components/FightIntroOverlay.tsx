@@ -7,10 +7,12 @@ interface IntroCardProps {
   playerLabel: string;
   name: string;
   tag: string | null;
+  /** The fighter's own line, quoted under the tag. */
+  line?: string | null;
   photoHash: string | null;
 }
 
-function IntroCard({ side, playerLabel, name, tag, photoHash }: IntroCardProps) {
+function IntroCard({ side, playerLabel, name, tag, line = null, photoHash }: IntroCardProps) {
   const portraitUrl = useFighterPortrait(photoHash);
   return (
     <article className={`fight-intro__card fight-intro__card--${side}`}>
@@ -25,6 +27,7 @@ function IntroCard({ side, playerLabel, name, tag, photoHash }: IntroCardProps) 
         <small>{playerLabel}</small>
         <strong>{name.toUpperCase()}</strong>
         {tag ? <span>{tag}</span> : null}
+        {line ? <q className="fight-intro__line">{line}</q> : null}
       </div>
     </article>
   );
@@ -87,6 +90,7 @@ export function FightIntroOverlay({ initialState = null }: FightIntroOverlayProp
           playerLabel="PLAYER ONE"
           name={state.p1Name}
           tag={state.p1Tag}
+          line={state.p1Line}
           photoHash={state.p1PhotoHash}
         />
         <div className="fight-intro__vs" aria-hidden="true">
@@ -98,6 +102,7 @@ export function FightIntroOverlay({ initialState = null }: FightIntroOverlayProp
           playerLabel="PLAYER TWO"
           name={state.p2Name}
           tag={state.p2Tag}
+          line={state.p2Line}
           photoHash={state.p2PhotoHash}
         />
       </div>

@@ -932,7 +932,8 @@ export function GamePage({
               ? `You won with ${trialPlayerName}.`
               : `${trialPlayerName} lost this one. Your turn.`}
           </span>
-          <span className="match-actions__copy">Now put yourself in. One photo, one minute, every move.</span>
+          {winnerSlot === 'p1' && launchTarget.data.p1Line ? <q className="match-actions__line">{launchTarget.data.p1Line}</q> : null}
+          <span className="match-actions__copy">Now put yourself in. One photo, one line, every move.</span>
           <button
             ref={trialPrimaryActionRef}
             type="button"
@@ -954,6 +955,7 @@ export function GamePage({
           <span className="match-actions__label">
             {winnerSlot === 'p1' ? `${trialPlayerName} wins the debut.` : `${trialPlayerName} is on the roster.`}
           </span>
+          {winnerSlot === 'p1' && launchTarget.data.p1Line ? <q className="match-actions__line">{launchTarget.data.p1Line}</q> : null}
           <span className="match-actions__copy">
             {debutSaveState === 'saving' ? 'Saving your debut…'
               : debutSaveState === 'error' ? 'Your debut has not synced yet. Retry now or continue to your Crew to try again.'

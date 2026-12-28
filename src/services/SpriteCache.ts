@@ -146,6 +146,8 @@ interface CachedMeta {
   crouchViewCleanBlob: Blob | null;
   noBgBlob: Blob | null;
   characterName: string;
+  /** Owner-written line shown at the fight intro. Undefined when never set. */
+  catchphrase?: string | null;
   qualityTier?: 'rookie' | 'contender' | 'champion';
   cloudFighterId?: string | null;
   cloudPublic?: boolean;
@@ -651,6 +653,15 @@ export async function setCloudPlayableSpriteRefs(
     tx.onerror = () => reject(tx.error ?? new Error('Playable sprite refs update failed'));
     tx.onabort = () => reject(tx.error ?? new Error('Playable sprite refs update failed'));
   });
+}
+
+export async function setCharacterCatchphrase(photoHash: string, catchphrase: string | null): Promise<CachedMeta | null> {
+  const meta = await getCachedMeta(photoHash);
+  if (!meta) return null;
+  meta.catchphrase = catchphrase;
+  meta.updatedAt = Date.now();
+  await setCachedMeta(meta);
+  return meta;
 }
 
 export async function renameCharacter(photoHash: string, characterName: string): Promise<CachedMeta | null> {

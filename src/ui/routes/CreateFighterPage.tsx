@@ -185,6 +185,7 @@ export function CreateFighterPage({
 }: CreateFighterPageProps) {
   const [file, setFile] = useState<File | null>(null);
   const [name, setName] = useState(DEFAULT_NAME);
+  const [catchphrase, setCatchphrase] = useState('');
   const [isPublicFigure, setIsPublicFigure] = useState<boolean | null>(null);
   const [tier, setTier] = useState<QualityTier>(() => initialQualityTier(authStatus));
   const [creationPackage, setCreationPackage] = useState<GenerationPackage>('complete');
@@ -245,6 +246,7 @@ export function CreateFighterPage({
       const choices = restoreCreationChoices(draft, context);
       setFile(new File([draft.file], draft.fileName, { type: draft.file.type }));
       setName(draft.name);
+      setCatchphrase(draft.catchphrase ?? '');
       setIsPublicFigure(draft.isPublicFigure ?? null);
       setTier(choices.tier);
       setCreationPackage('complete');
@@ -262,7 +264,7 @@ export function CreateFighterPage({
       window.history.replaceState(window.history.state, '', `/fighters/new?${search}`);
       window.dispatchEvent(new PopStateEvent('popstate'));
     }
-    if (file) void saveCreationDraft(authSessionKey, { file, fileName: file.name, name, tier, creationPackage, creationFlow, isPublicFigure, savedAt: Date.now() });
+    if (file) void saveCreationDraft(authSessionKey, { file, fileName: file.name, name, catchphrase, tier, creationPackage, creationFlow, isPublicFigure, savedAt: Date.now() });
   }, [draftLoaded, file, name, tier, creationPackage, creationFlow, isPublicFigure, started, authSessionKey]);
 
   useEffect(() => {
@@ -742,6 +744,7 @@ export function CreateFighterPage({
     const fighterName = name.trim() || DEFAULT_NAME;
     const prepared = await prepareCloudFighterGeneration({
       name: fighterName,
+      catchphrase: catchphrase.trim() || null,
       photoHash: hash,
       originalPhoto: file,
     }, apiContext);
@@ -1149,6 +1152,16 @@ export function CreateFighterPage({
             />
           </label>
           <label className="create-form__field">
+            <span>Catchphrase <small>optional</small></span>
+            <input
+              type="text"
+              value={catchphrase}
+              maxLength={60}
+              onChange={(event) => setCatchphrase(event.target.value)}
+              placeholder="Shown at the fight intro. Their line, their way."
+            />
+          </label>
+          <label className="create-form__field">
             <span>Source Photo</span>
             <input
               type="file"
@@ -1282,7 +1295,7 @@ export function CreateFighterPage({
               if (insufficientCredits) {
                 let draftPersisted = true;
                 if (file) {
-                  draftPersisted = await saveCreationDraft(authSessionKey, { file, fileName: file.name, name, tier, creationPackage, creationFlow, isPublicFigure, savedAt: Date.now() });
+                  draftPersisted = await saveCreationDraft(authSessionKey, { file, fileName: file.name, name, catchphrase, tier, creationPackage, creationFlow, isPublicFigure, savedAt: Date.now() });
                 }
                 onGetCredits?.(tier, creationPackage, draftPersisted);
                 return;
