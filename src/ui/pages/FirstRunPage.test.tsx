@@ -15,79 +15,73 @@ function find(predicate: (node: any) => boolean, node: any): any {
 }
 
 describe('first run entry', () => {
-  it('shows one headline, the Fight gameplay and one button that starts a round', () => {
+  it('is an attract screen: gameplay, the selfie proof, one headline, one button, Fight only', () => {
     const markup = renderToStaticMarkup(
-      <FirstRunPage onPlay={() => {}} onSkip={() => {}} onExplore={() => {}} onSignIn={() => {}} />,
+      <FirstRunPage onPlay={() => {}} onSkip={() => {}} onSignIn={() => {}} />,
     );
-    expect(markup).toContain('Put your friends in a fighting game.');
-    expect(markup).toContain('One photo each. Play a round first.');
-    expect(markup.indexOf('product-entry__preview--fight')).toBeLessThan(markup.indexOf('Fight now'));
-    expect(markup).toContain('Fight now');
-    expect(markup).toContain('no account');
-    expect(markup).toContain('Skip the round · Create my fighter');
-    expect(markup).toContain('Already a player? Sign in');
-    // Aura and Rush are text links below; no launch film, no game cards.
-    expect(markup).toContain('Aura · rhythm duel →');
-    expect(markup).toContain('Rush · Beta →');
-    expect(markup).not.toContain('product-entry__preview--aura');
-    // The launch film waits below the fold, after the other games.
-    expect(markup.indexOf('More games')).toBeLessThan(markup.indexOf('product-entry__film'));
-    expect(markup).not.toContain('Insert yourself into the game.');
-    // Attract mode: gameplay behind the marquee, coin-slot copy under the button.
     expect(markup).toContain('fight-home__hero--attract');
-    expect(markup.indexOf('product-entry__preview--fight')).toBeLessThan(markup.indexOf('fight-home__marquee'));
+    expect(markup).toContain('Put your friends in a fighting game.');
+    expect(markup).toContain('Send one photo each. It becomes a fighter with every move.');
+    // Gameplay first, then the selfie behind one fighter, then the marquee.
+    expect(markup.indexOf('product-entry__preview--fight')).toBeLessThan(markup.indexOf('fight-home__proof'));
+    expect(markup.indexOf('fight-home__proof')).toBeLessThan(markup.indexOf('fight-home__marquee'));
+    expect(markup).toContain('landing-panel-photo2-2de4f7af.webp');
+    expect(markup).toContain('landing-panel-fighter2-e9c8ad75.webp');
+    expect(markup).toContain('Fight now');
     expect(markup).toContain('Insert coin');
+    expect(markup).toContain('Skip the round · Create my fighter');
+    expect(markup).toContain('Sign in');
+    // Fight only, until further notice.
+    expect(markup).not.toContain('Aura');
+    expect(markup).not.toContain('Rush');
+    expect(markup).not.toContain('Insert yourself into the game.');
+    // The film explains the brand below the fold, after the sign-in line.
+    expect(markup.indexOf('Sign in')).toBeLessThan(markup.indexOf('product-entry__film'));
     // The only primary button is the Fight round; nothing else competes above the fold.
     expect(markup.match(/asf-btn--primary/g)).toHaveLength(1);
   });
 
-  it('wires the button to Fight, the skip link to creation and the links to the other games', () => {
+  it('wires the button to Fight and the skip link to creation; no sign-in line without a handler', () => {
     const onPlay = vi.fn();
     const onSkip = vi.fn();
-    const onExplore = vi.fn();
-    const tree = FirstRunPage({ onPlay, onSkip, onExplore });
+    const tree = FirstRunPage({ onPlay, onSkip });
     const play = find((node) => node.props?.label === 'Fight now', tree);
     expect(play.props.mode).toBe('fight');
     expect(play.props.onPlay).toBe(onPlay);
     find((node) => node.type === 'button' && node.props.children === 'Skip the round · Create my fighter', tree).props.onClick();
     expect(onSkip).toHaveBeenCalledTimes(1);
-    find((node) => node.type === 'button' && node.props.children === 'Aura · rhythm duel →', tree).props.onClick();
-    expect(onExplore).toHaveBeenCalledWith('aura');
-    expect(find((node) => node.props?.children === 'Already a player? Sign in', tree)).toBeUndefined();
+    expect(find((node) => node.props?.children === 'Sign in', tree)).toBeUndefined();
   });
 
-  it('keeps the compact choice without previews or skip for embedded use', () => {
+  it('offers only the Fight demo in the compact choice unless told otherwise', () => {
     const markup = renderToStaticMarkup(<TrialGameChoice onPlay={() => {}} />);
-    expect(markup).toContain('Try Aura');
     expect(markup).toContain('Try Fight');
+    expect(markup).not.toContain('Try Aura');
     expect(markup).not.toContain('trial-game-choice__preview');
     expect(markup).not.toContain('Skip the demo');
+    expect(renderToStaticMarkup(<TrialGameChoice onPlay={() => {}} modes={['aura', 'fight']} />)).toContain('Try Aura');
   });
 });
 
 describe('Play page', () => {
-  const props = { onPlay: () => {}, onExplore: () => {}, onOpenCharacters: () => {}, onOpenChallenges: () => {}, onChooseCharacter: () => {} };
+  const props = { onPlay: () => {}, onOpenCharacters: () => {} };
 
-  it('leads with Fight and keeps Aura and Rush below as more games', () => {
+  it('is Fight only: the attract hero, the proof card and My characters, nothing else', () => {
     const markup = renderToStaticMarkup(<PlayPage {...props} />);
-    const fight = markup.indexOf('Fight now');
-    const more = markup.indexOf('More games');
-    const aura = markup.indexOf('Play Aura');
-    const rush = markup.indexOf('Play Rush');
-    expect(fight).toBeGreaterThan(-1);
-    expect(more).toBeGreaterThan(fight);
-    expect(aura).toBeGreaterThan(more);
-    expect(rush).toBeGreaterThan(aura);
+    expect(markup).toContain('fight-home__hero--attract');
+    expect(markup).toContain('Fight now');
+    expect(markup).toContain('fight-home__proof');
     expect(markup).toContain('Put your friends in a fighting game.');
-    expect(markup).toContain('Explore Aura →');
-    expect(markup).not.toContain('<video');
-    expect(markup.match(/asf-btn--primary/g)).toHaveLength(3);
-    expect(markup.indexOf('asf-btn--primary')).toBeLessThan(more);
+    expect(markup).toContain('My characters →');
+    expect(markup).not.toContain('Aura');
+    expect(markup).not.toContain('Rush');
+    expect(markup).not.toContain('More games');
+    expect(markup).not.toContain('Challenges');
+    expect(markup.match(/asf-btn--primary/g)).toHaveLength(1);
   });
 
-  it('offers the last game played as a way back when it is not Fight', () => {
-    expect(renderToStaticMarkup(<PlayPage {...props} lastGame="aura" />)).toContain('Continue Aura →');
-    expect(renderToStaticMarkup(<PlayPage {...props} lastGame="fight" />)).not.toContain('Continue Fight →');
+  it('never offers a way back into another game', () => {
+    expect(renderToStaticMarkup(<PlayPage {...props} lastGame="aura" />)).not.toContain('Continue Aura →');
   });
 
   it('names the next mission without assuming the debut game', () => {

@@ -9,11 +9,11 @@ const status = (debutComplete: boolean) => ({
 }) as never;
 
 describe('PlayPage debut card', () => {
-  it('names the player\'s own Rookie and offers both debut matches', () => {
+  it('names the player\'s own Rookie and offers the Fight debut only', () => {
     const markup = renderToStaticMarkup(<PlayPage onPlay={noop} onExplore={noop} onOpenCharacters={noop}
       onOpenChallenges={noop} onboardingStatus={status(false)} onContinueOnboarding={noop} onPlayDebut={noop} />);
     expect(markup).toContain('Diego.AI is ready');
-    expect(markup).toContain('Debut in Aura');
+    expect(markup).not.toContain('Debut in Aura');
     expect(markup).toContain('Debut in Fight');
   });
 

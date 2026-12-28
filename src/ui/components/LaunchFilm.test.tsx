@@ -24,7 +24,8 @@ describe('three-game landing film', () => {
     expect(html).toContain(LAUNCH_FILM);
     expect(html.match(/launch-film-title"/g)).toHaveLength(2);
     expect(html.indexOf('product-entry__hero')).toBeLessThan(html.indexOf('product-entry__film'));
-    expect(html).toMatch(/<nav class="product-entry__other-games"[\s\S]*?<\/nav><section class="product-entry__film"/);
+    expect(html).not.toContain('product-entry__other-games');
+    expect(html).toMatch(/<\/section><section class="product-entry__film"/);
   });
 
   it('opens Play with what Insert Player is and the Fight round, with no film', () => {
@@ -33,6 +34,6 @@ describe('three-game landing film', () => {
     expect(html).not.toContain(LAUNCH_FILM);
     expect(html).not.toContain('product-entry__film');
     expect(html.indexOf('Put your friends in a fighting game.')).toBeLessThan(html.indexOf('Fight now'));
-    expect(html.indexOf('Fight now')).toBeLessThan(html.indexOf('More games'));
+    expect(html).not.toContain('More games');
   });
 });

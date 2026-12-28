@@ -10,12 +10,12 @@ export function LaunchFilm() {
   return (
     <section className="product-entry__film" aria-labelledby="launch-film-title">
       <header className="product-entry__film-heading">
-        <h2 id="launch-film-title">{HOME_HEADLINE}</h2>
-        <p>Aura farming · Fight · Rush</p>
+        <h2 id="launch-film-title">See how it works.</h2>
+        <p>The Insert Player film · one photo in, a fighter out</p>
       </header>
       <video
         className="product-entry__film-video"
-        aria-label="Insert Player: your photo, Aura farming, Fight and Rush"
+        aria-label="Insert Player: how one photo becomes a playable fighter"
         controls
         playsInline
         preload="none"
@@ -32,7 +32,7 @@ export function LaunchFilm() {
 }
 
 export const HOME_HEADLINE = 'Put your friends in a fighting game.';
-export const HOME_CLAIM = 'One photo each. Play a round first.';
+export const HOME_CLAIM = 'Send one photo each. It becomes a fighter with every move. Play a round first.';
 
 /** The first thing on the home page: what Insert Player is and one way in. */
 export function HomeHero({ ctaLabel, onCta, children }: { ctaLabel?: string; onCta?: () => void; children?: ReactNode }) {

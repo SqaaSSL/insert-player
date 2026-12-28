@@ -309,7 +309,7 @@ export function CrewOnboardingPage({
         <section className="product-entry__identity">
           <div className="product-entry__identity-copy">
             <h1>Your First Game</h1>
-            <p>Try Aura or Fight with ready-made characters, create your own Rookie, then bring your friends and choose a home stage together.</p>
+            <p>Try Fight with ready-made characters, create your own Rookie, then bring your friends and choose a home stage together.</p>
             {onPlayTrial ? <TrialGameChoice showPreviews preferred={preferredGame} onPlay={onPlayTrial} onSkip={onCreateFighter} /> : null}
             {onSignIn ? <Button variant={onPlayTrial ? 'ghost' : 'primary'} onClick={onSignIn}>Sign In To Continue</Button> : authSlot}
           </div>

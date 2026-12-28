@@ -311,7 +311,7 @@ describe('First game choice interactions', () => {
   it.each(['aura', 'fight'] as const)('starts the selected %s trial once while launch is pending', async mode => {
     const launch = deferred<void>();
     const play = vi.fn(() => launch.promise);
-    renderPage = () => TrialGameChoice({ onPlay: play });
+    renderPage = () => TrialGameChoice({ onPlay: play, modes: ['aura', 'fight'] });
     flush();
     const selected = button(mode === 'aura' ? 'Try Aura' : 'Try Fight');
     selected.props.onClick();
@@ -327,7 +327,7 @@ describe('First game choice interactions', () => {
 
   it('recovers from a failed launch and allows choosing the other game', async () => {
     const play = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined);
-    renderPage = () => TrialGameChoice({ onPlay: play });
+    renderPage = () => TrialGameChoice({ onPlay: play, modes: ['aura', 'fight'] });
     flush();
     button('Try Fight').props.onClick(); await settle();
     expect(textContent()).toContain('The game could not start. Please try again.');
