@@ -811,7 +811,6 @@ export function App({
     }
     if (route === '/' && !readLastGame(authSessionKey) && !onboardingStatus) {
       return <FirstRunPage onPlay={tryGame} onExplore={(game) => navigate(`/games/${game}`)} onSignIn={onSignIn}
-        onTry={(game) => navigate('/onboarding', game ? `game=${game}` : '')}
         onSkip={() => navigate('/fighters/new', buildCreationSearch({ tier: 'rookie', creationPackage: 'complete', source: 'landing' }))} />;
     }
     if (route.startsWith('/games/')) {
@@ -827,7 +826,6 @@ export function App({
       onExplore={(mode) => navigate(`/games/${mode}`)} onOpenCharacters={() => navigate('/gallery')}
       onOpenChallenges={() => navigate('/challenges')} onChooseCharacter={() => navigate('/roster/aura')}
       onboardingStatus={onboardingStatus} onContinueOnboarding={() => navigate('/onboarding')}
-      onTry={(game) => navigate('/onboarding', game && game !== 'rush' ? `game=${game}` : '')}
       onPlayDebut={(photoHash, mode) => navigate(debutDestination(mode), debutSearch(debutDestination(mode), photoHash))} />;
     if (route === '/credits') {
       let returnTo: AppRoute | null = null;
@@ -1087,7 +1085,6 @@ export function App({
         }).toString())}
         onDebutComplete={(fighterId) => recordDebutWithRecovery(fighterId, authSessionKey)}
         onTryGame={tryGame}
-        onOpenArcade={() => leaveFight('/arcade')}
         ladder={ladderContext}
       />
     );
