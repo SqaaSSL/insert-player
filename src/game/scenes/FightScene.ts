@@ -11,6 +11,8 @@ import { SoundManager } from "../systems/SoundManager.ts";
 import { HUD } from "../ui/HUD.ts";
 import { ScreenEffects } from "../effects/ScreenEffects.ts";
 
+/** Knockout close-up: how far the world camera leans in on the fallen fighter. */
+const KO_ZOOM = 1.22;
 /** Attract loop: how long the winner holds the pose before the next demo. */
 const ATTRACT_RESTART_DELAY_MS = 2_600;
 /** The free round a coin buys is winnable: the CPU rival plays at trial strength. */
@@ -2049,6 +2051,29 @@ export class FightScene extends Phaser.Scene {
     cam.scrollX += (desiredScrollX - cam.scrollX) * Math.min(1, dt * 3.2);
   }
 
+  /**
+   * The hit lands on the body: the defender goes solid white for the hitstop
+   * (red-tinted for heavy hits), then the sprite colours return.
+   */
+  private flashFighter(view: FighterView, heavy: boolean): void {
+    const sprite = view.sprite;
+    if (!sprite?.active) return;
+    sprite.setTintFill(heavy ? 0xffd0d0 : 0xffffff);
+    this.time.delayedCall(heavy ? 110 : 70, () => {
+      if (sprite.active) sprite.clearTint();
+    });
+  }
+
+  /** Knockout: the world camera leans in on the fighter going down. */
+  private zoomOnKnockout(winner: 0 | 1 | null): void {
+    if (this.portraitViewWidth() || winner === null) return;
+    const loser = winner === 0 ? this.p2 : this.p1;
+    const loserView = this.fighterView(winner === 0 ? 1 : 0);
+    const cam = this.cameras.main;
+    cam.pan(loser.x, loserView.getRenderY() - 110, 520, "Sine.easeOut");
+    cam.zoomTo(KO_ZOOM, 520, "Sine.easeOut");
+  }
+
   private dispatchAnnounce(detail: AnnounceDetail): void {
     window.dispatchEvent(new CustomEvent(ANNOUNCE_EVENT, { detail }));
   }
@@ -2156,7 +2181,7 @@ export class FightScene extends Phaser.Scene {
           this.onSuperFireball(event.playerIndex);
           break;
         case "roundEnd":
-          this.onRoundEnd(event.outcome);
+          this.onRoundEnd(event.outcome, event.winner);
           break;
         case "matchEnd":
           this.reportMatchComplete(event.winner === 0 ? "p1" : "p2");
@@ -2191,6 +2216,7 @@ export class FightScene extends Phaser.Scene {
         this.fightCueFired = true;
         this.dispatchAnnounce({ kind: 'fight' });
         this.sound_mgr.playAnnounce("fight");
+        this.markUi(ScreenEffects.flashWhite(this, 140));
         break;
       case "hide":
         this.destroyIntroOverlay();
@@ -2320,6 +2346,7 @@ export class FightScene extends Phaser.Scene {
     }
 
     // Impact: the sim already froze itself (hitstop); shake/flash here.
+    if (!event.blocked) this.flashFighter(defenderView, event.damage > 50);
     if (event.blocked) {
       this.cameras.main.shake(50, 0.0015);
     } else if (event.damage > 50) {
@@ -2372,7 +2399,7 @@ export class FightScene extends Phaser.Scene {
     );
   }
 
-  private onRoundEnd(outcome: "ko" | "double_ko" | "draw" | "decision"): void {
+  private onRoundEnd(outcome: "ko" | "double_ko" | "draw" | "decision", winner: 0 | 1 | null = null): void {
     switch (outcome) {
       case "double_ko":
         this.dispatchAnnounce({ kind: 'double_ko' });
@@ -2392,6 +2419,7 @@ export class FightScene extends Phaser.Scene {
         // effects are presentation only.
         this.cameras.main.shake(250, 0.01);
         ScreenEffects.slowMotion(this, 700, 0.3);
+        this.zoomOnKnockout(winner);
         break;
       case "decision":
         break;

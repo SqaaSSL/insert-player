@@ -3607,13 +3607,16 @@
 @keyframes fight-announce-life {
   0% {
     opacity: 0;
-    transform: scale(0.5);
+    transform: scale(2.4);
   }
-  14% {
+  12% {
     opacity: 1;
-    transform: scale(1.06);
+    transform: scale(0.92);
   }
-  22% {
+  20% {
+    transform: scale(1.04);
+  }
+  26% {
     transform: scale(1);
   }
   82% {
@@ -3621,8 +3624,30 @@
   }
   100% {
     opacity: 0;
-    transform: scale(1);
+    transform: scale(1.08);
   }
+}
+@keyframes fight-announce-ko {
+  0% { opacity: 0; transform: scale(3) rotate(-4deg); }
+  10% { opacity: 1; transform: scale(0.95) rotate(2deg); }
+  14% { transform: translate(-6px, 2px) rotate(-1deg); }
+  18% { transform: translate(6px, -2px) rotate(1deg); }
+  22% { transform: translate(-3px, 1px); }
+  26% { transform: translate(0, 0) scale(1); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+@keyframes fight-announce-glow {
+  0%, 100% { text-shadow: 0 4px 0 rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 42, 42, 0.85), 0 0 46px rgba(255, 42, 42, 0.45); }
+  50% { text-shadow: 0 4px 0 rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 120, 60, 1), 0 0 80px rgba(255, 42, 42, 0.7); }
+}
+@keyframes fight-hud-low-pulse {
+  0%, 100% { fill-opacity: 1; }
+  50% { fill-opacity: 0.45; }
+}
+@keyframes fight-hud-timer-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.35; }
 }
 
 @keyframes fight-intro-card-p1 {
@@ -4725,7 +4750,7 @@
   }
 
   .fight-hud__bar-fill--low {
-    @apply fill-[#cc4444];
+    @apply fill-[#ff3b3b] [animation:fight-hud-low-pulse_500ms_steps(1)_infinite] motion-reduce:animate-none;
   }
 
   .fight-hud__pips {
@@ -4789,7 +4814,7 @@
   }
 
   .fight-hud__timer--low {
-    @apply text-asf-red;
+    @apply text-asf-red [animation:fight-hud-timer-blink_1s_steps(1)_infinite] motion-reduce:animate-none;
   }
 
   .fight-hud__match-label {
@@ -4806,19 +4831,25 @@
   }
 
   .fight-announce__text {
-    @apply [animation:fight-announce-life_1200ms_ease-out_both] text-center font-arcade
-           text-[clamp(24px,5vw,48px)] leading-tight text-asf-cream
-           [text-shadow:0_4px_0_rgba(0,0,0,0.9),0_0_24px_rgba(255,42,42,0.5)]
+    @apply [animation:fight-announce-life_1200ms_cubic-bezier(0.2,0.9,0.3,1.2)_both] text-center font-arcade
+           text-[clamp(30px,7vw,76px)] leading-tight text-asf-cream
+           [text-shadow:0_5px_0_rgba(0,0,0,0.9),0_0_24px_rgba(255,214,90,0.55),0_0_60px_rgba(255,42,42,0.35)]
            motion-reduce:animate-none;
   }
 
+  .fight-announce__text--round {
+    @apply text-asf-gold;
+  }
+
   .fight-announce__text--fight {
-    @apply [animation-duration:800ms] text-asf-red;
+    @apply [animation:fight-announce-life_800ms_cubic-bezier(0.2,0.9,0.3,1.2)_both,fight-announce-glow_240ms_ease-in-out_infinite]
+           text-[clamp(40px,10vw,112px)] text-asf-red motion-reduce:animate-none;
   }
 
   .fight-announce__text--ko,
   .fight-announce__text--double_ko {
-    @apply [animation-duration:2000ms] text-asf-red;
+    @apply [animation:fight-announce-ko_2000ms_ease-out_both,fight-announce-glow_300ms_ease-in-out_infinite]
+           text-[clamp(44px,11vw,120px)] text-asf-red motion-reduce:animate-none;
   }
 
   .fight-announce__text--draw {
