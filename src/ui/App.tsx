@@ -823,7 +823,7 @@ export function App({
         onOpenCharacters={() => navigate('/gallery')} onOpenCredits={() => navigate('/credits')} onBack={() => navigate('/menu')} />;
     }
     if (route === '/menu' || route === '/') return <PlayPage lastGame={readLastGame(authSessionKey)} onPlay={(mode) => readLastGame(authSessionKey) ? openGame(mode) : tryGame(mode)}
-      onExplore={(mode) => navigate(`/games/${mode}`)} onOpenCharacters={() => navigate('/gallery')}
+      onExplore={(mode) => navigate(`/games/${mode}`)} onOpenCharacters={() => navigate('/gallery')} onOpenCommunity={() => navigate('/community')}
       onOpenChallenges={() => navigate('/challenges')} onChooseCharacter={() => navigate('/roster/aura')}
       onboardingStatus={onboardingStatus} onContinueOnboarding={() => navigate('/onboarding')}
       onPlayDebut={(photoHash, mode) => navigate(debutDestination(mode), debutSearch(debutDestination(mode), photoHash))} />;
@@ -1139,7 +1139,6 @@ export function App({
         onRetry={onRetryCache}
       />
       <main className="app-main">{routedContent}</main>
-      <nav className="product-entry__collection" aria-label="Community"><a href="/community" onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); navigate('/community'); }}>Explore community characters →</a></nav>
       <LegalFooter onNavigate={navigateToLegal} />
     </div>
   );

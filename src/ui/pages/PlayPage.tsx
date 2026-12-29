@@ -12,6 +12,8 @@ export interface PlayPageProps {
   onChooseCharacter?: () => void;
   onExplore?: (mode: FighterGameMode) => void;
   onOpenCharacters: () => void;
+  /** Opens the community fighters gallery. */
+  onOpenCommunity?: () => void;
   onOpenChallenges?: () => void;
   lastGame?: FighterGameMode | null;
   onboardingStatus?: OnboardingStatus | null;
@@ -29,9 +31,9 @@ export function nextMissionTitle(status: Pick<OnboardingStatus, 'fighter' | 'deb
 }
 
 /** Play: the same attract-mode hero as the first visit, Fight only. */
-export function PlayPage({ onPlay, onOpenCharacters, onboardingStatus, onContinueOnboarding, onPlayDebut }: PlayPageProps) {
+export function PlayPage({ onPlay, onOpenCharacters, onOpenCommunity, onboardingStatus, onContinueOnboarding, onPlayDebut }: PlayPageProps) {
   return (
-    <div className="product-entry product-entry--play">
+    <div className="product-entry product-entry--play fight-home">
       <section className="fight-home__hero fight-home__hero--attract" aria-labelledby="home-hero-title">
         <div className="fight-home__art" aria-hidden="true"><GameEntryPreview mode="fight" compact /></div>
         <PhotoToFighterOverlay />
@@ -68,6 +70,7 @@ export function PlayPage({ onPlay, onOpenCharacters, onboardingStatus, onContinu
       <nav className="product-entry__collection" aria-label="Your Insert Player collection">
         <p>Your fighters, all in one place.</p>
         <button className="product-entry__text-link" type="button" onClick={onOpenCharacters}>My characters →</button>
+        {onOpenCommunity ? <button className="product-entry__text-link" type="button" onClick={onOpenCommunity}>Community characters →</button> : null}
       </nav>
     </div>
   );
