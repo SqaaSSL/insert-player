@@ -1,4 +1,16 @@
 @import "tailwindcss";
+
+/* The pixel font is preloaded from index.html and shown only once it has
+   arrived (block, not swap): the marquee and the HUD must never paint in the
+   fallback monospace and then jump. The file lives under /assets so it is
+   cached as immutable; rename it if the glyphs ever change. */
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/assets/fonts/press-start-2p-latin-400.woff2') format('woff2');
+}
 @import './components/arcade-keyboard.css';
 
 /* ============================================================
