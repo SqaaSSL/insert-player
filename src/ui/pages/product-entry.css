@@ -500,9 +500,18 @@
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0.25; }
 }
+/* The home bleeds edge to edge: the attract hero takes the whole viewport
+   width and fills the view below the header; everything under it keeps the
+   usual reading column. */
+.product-entry.fight-home {
+  @apply max-w-none px-0 pt-0;
+}
+.product-entry.fight-home > :not(.fight-home__hero) {
+  @apply mx-auto w-full max-w-[1200px] px-5;
+}
 .fight-home__hero--attract {
-  @apply relative isolate flex min-h-[min(82svh,720px)] flex-col items-start justify-end overflow-hidden rounded-[8px] border border-asf-line-strong bg-black p-0
-         shadow-[0_0_0_1px_rgba(0,0,0,0.8),0_0_40px_rgba(255,42,42,0.12),0_0_80px_rgba(80,160,255,0.08)];
+  @apply relative isolate flex min-h-[calc(100svh-64px)] flex-col items-start justify-end overflow-hidden rounded-none border-0 border-b border-asf-line-strong bg-black p-0
+         shadow-[0_0_40px_rgba(255,42,42,0.12),0_0_80px_rgba(80,160,255,0.08)];
 }
 .fight-home__hero--attract .fight-home__art {
   @apply absolute inset-0 col-auto row-auto self-auto;
@@ -530,11 +539,11 @@
     radial-gradient(120% 70% at 50% 110%, rgba(255, 42, 42, 0.22), transparent 60%);
 }
 .fight-home__freeplay {
-  @apply absolute left-4 top-[4.5rem] z-[3] font-arcade text-[10px] uppercase tracking-[0.2em] text-asf-red
+  @apply absolute left-8 top-[4.5rem] z-[3] font-arcade text-[10px] uppercase tracking-[0.2em] text-asf-red
          [text-shadow:0_0_8px_rgba(255,42,42,0.9)] animate-[fight-home-blink_1.1s_steps(1)_infinite];
 }
 .fight-home__marquee {
-  @apply relative z-[3] flex w-full max-w-[640px] flex-col gap-4 p-8 pt-24;
+  @apply relative z-[3] flex w-full max-w-[760px] flex-col gap-4 px-8 pb-10 pt-24;
 }
 .fight-home__hero--attract .fight-home__copy,
 .fight-home__hero--attract .home-hero {
@@ -545,7 +554,7 @@
 }
 .fight-home__hero--attract .fight-home__copy h1,
 .fight-home__hero--attract .home-hero h1 {
-  @apply max-w-[14ch] text-[clamp(32px,4.4vw,56px)] leading-[1.08] text-asf-gold
+  @apply max-w-[14ch] text-[clamp(32px,4.4vw,68px)] leading-[1.08] text-asf-gold
          [text-shadow:0_0_6px_rgba(255,214,90,0.75),0_0_22px_rgba(255,42,42,0.55),0_4px_0_rgba(0,0,0,0.9)];
 }
 .fight-home__hero--attract .home-hero__claim {
@@ -564,9 +573,29 @@
 .fight-home__hero--attract .product-entry__text-link {
   @apply text-asf-cream decoration-asf-cream/40 hover:text-asf-gold;
 }
+@media (min-width: 1400px) {
+  .fight-home__freeplay {
+    @apply left-14 top-[6rem];
+  }
+  .fight-home__marquee {
+    @apply px-14 pb-14;
+  }
+  .fight-home__proof {
+    @apply right-14 top-14;
+  }
+  .fight-home__proof-photo {
+    @apply h-[140px];
+  }
+  .fight-home__proof-fighter {
+    @apply h-[152px];
+  }
+}
 @media (max-width: 780px) {
   .fight-home__hero--attract {
-    @apply min-h-[min(88svh,680px)] rounded-[6px];
+    @apply min-h-[calc(100svh-60px)];
+  }
+  .fight-home__freeplay {
+    @apply left-4;
   }
   .fight-home__marquee {
     @apply gap-3 p-4 pb-5 pt-28;
@@ -600,7 +629,7 @@
    hoodie, an arrow, and his fighter still. A stranger gets the trick
    without the film. */
 .fight-home__proof {
-  @apply absolute right-5 top-12 z-[3] m-0 grid w-max max-w-[min(52%,340px)] grid-cols-[auto_auto_auto] items-center gap-x-2 gap-y-2
+  @apply absolute right-8 top-12 z-[3] m-0 grid w-max max-w-[min(52%,340px)] grid-cols-[auto_auto_auto] items-center gap-x-2 gap-y-2
          rounded-[6px] border border-asf-gold/45 bg-asf-bg-deep/85 p-3 shadow-[0_0_28px_rgba(255,214,90,0.18),0_8px_24px_rgba(0,0,0,0.6)] backdrop-blur-[2px];
 }
 .fight-home__proof-photo {
