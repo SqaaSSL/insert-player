@@ -83,20 +83,22 @@ body.is-cabinet-fight {
   @apply opacity-0;
 }
 
-/* The deck: on desktop the marquee floats over the arena (the shell is the
-   positioning box); on touch screens it is the cabinet's control panel, a
-   real row under the arena. The proof card lives inside the arena frame. */
+/* The deck: on desktop the marquee is a strip across the bottom of the arena
+   (the shell is the positioning box): the brand copy reads on the left and the
+   coin button sits dead centre, like PRESS START on a real attract screen. On
+   touch screens the deck is the cabinet's control panel, a real row under the
+   arena. The proof card lives inside the arena frame. */
 .cabinet__deck {
   @apply contents;
 }
 .cabinet__marquee {
-  @apply absolute bottom-0 left-0 z-[15] flex w-full max-w-[760px] flex-col gap-4 px-8 pb-10 pt-6 transition-opacity duration-300;
+  @apply absolute bottom-0 left-0 z-[15] grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-x-8 px-8 pb-10 pt-6 transition-opacity duration-300;
 }
 .cabinet__marquee.is-hidden {
   @apply pointer-events-none opacity-0;
 }
 .cabinet__copy {
-  @apply flex flex-col gap-2;
+  @apply flex max-w-[620px] flex-col gap-2;
 }
 .cabinet__copy .product-entry__genre {
   @apply mb-1 flex flex-wrap items-center gap-x-3 font-arcade text-[10px] uppercase tracking-[0.2em] text-asf-gold/80;
@@ -105,17 +107,17 @@ body.is-cabinet-fight {
   @apply text-asf-red [text-shadow:0_0_8px_rgba(255,42,42,0.9)] animate-[cabinet-blink_1.1s_steps(1)_infinite];
 }
 .cabinet__copy h1 {
-  @apply m-0 max-w-[14ch] text-[clamp(32px,4.4vw,68px)] leading-[1.08] text-asf-gold [text-wrap:balance]
+  @apply m-0 max-w-[14ch] text-[clamp(28px,3.2vw,64px)] leading-[1.08] text-asf-gold [text-wrap:balance]
          [text-shadow:0_0_6px_rgba(255,214,90,0.75),0_0_22px_rgba(255,42,42,0.55),0_4px_0_rgba(0,0,0,0.9)];
 }
 .cabinet__copy .home-hero__claim {
   @apply m-0 max-w-[60ch] text-lg leading-relaxed text-asf-cream [text-shadow:0_2px_0_rgba(0,0,0,0.9)] [text-wrap:pretty];
 }
 .cabinet__actions {
-  @apply flex flex-col items-start gap-2;
+  @apply flex flex-col items-center gap-2 text-center;
 }
 .cabinet__coin-button.asf-btn--primary {
-  @apply min-h-16 px-9 text-[14px] animate-[cabinet-glow_1.8s_ease-in-out_infinite];
+  @apply min-h-[72px] px-12 text-[16px] tracking-[0.16em] animate-[cabinet-glow_1.8s_ease-in-out_infinite];
 }
 .cabinet__coin {
   @apply mb-0 mt-1 font-arcade text-[10px] uppercase tracking-[0.18em] text-asf-gold
@@ -196,22 +198,25 @@ body.is-cabinet-fight {
   @apply relative z-20 flex min-w-0 max-w-full flex-col gap-3 overflow-hidden border-t border-asf-line bg-[#07060a] px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3;
 }
 .cabinet.is-touch .cabinet__marquee {
-  @apply static w-auto max-w-none gap-3 p-0;
+  @apply static flex w-auto max-w-none flex-col gap-3 p-0;
 }
 .cabinet.is-touch .cabinet__copy h1 {
-  @apply max-w-none text-[26px];
+  @apply mx-auto max-w-none text-[26px];
 }
 .cabinet.is-touch .cabinet__copy .home-hero__claim {
-  @apply text-[14px] leading-snug;
+  @apply mx-auto text-[14px] leading-snug;
 }
 .cabinet.is-touch .cabinet__copy {
-  @apply gap-1;
+  @apply max-w-none gap-1 text-center;
+}
+.cabinet.is-touch .cabinet__copy .product-entry__genre {
+  @apply justify-center;
 }
 .cabinet.is-touch .cabinet__actions {
   @apply items-stretch;
 }
 .cabinet.is-touch .cabinet__coin-button.asf-btn--primary {
-  @apply min-h-14;
+  @apply min-h-14 px-9 text-[14px];
 }
 .cabinet.is-touch .cabinet__coin {
   @apply text-center;
