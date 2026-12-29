@@ -264,3 +264,17 @@ body.is-cabinet-fight {
     @apply animate-none;
   }
 }
+
+/* The slim bar on a phone: one line, compact account buttons. */
+.cabinet__bar .auth-dock {
+  @apply w-fit justify-end gap-2;
+}
+.cabinet.is-touch .cabinet__brand {
+  @apply whitespace-nowrap text-[11px] tracking-[0.08em];
+}
+.cabinet.is-touch .cabinet__bar .auth-dock__button {
+  @apply min-h-9 px-2 py-1 text-[9px] tracking-[0.08em];
+}
+.cabinet.is-touch .cabinet__bar .auth-dock__label {
+  @apply max-w-[90px] text-[9px];
+}
