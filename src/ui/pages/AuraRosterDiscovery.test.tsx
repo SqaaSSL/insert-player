@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { AuraRosterButton, GameLandingPage } from './GameLandingPage.tsx';
-import { PlayPage } from './PlayPage.tsx';
+import { CabinetPage } from '../cabinet/CabinetPage.tsx';
 vi.mock('../components/AuraEntryPreview.tsx', () => ({ AuraEntryPreview: () => <div>Aura preview</div> }));
 vi.mock('../components/CombatEntryPreview.tsx', () => ({ CombatEntryPreview: () => <div>Combat preview</div> }));
 
@@ -27,10 +27,8 @@ describe('ready Aura character discovery', () => {
     expect(html).toContain('Create my Rookie Aura');
     expect(html).not.toContain('<select');
   });
-  it('makes the same ready roster discoverable from Play without replacing quickplay', () => {
-    const html = renderToStaticMarkup(<PlayPage onPlay={vi.fn()} onExplore={vi.fn()} onChooseCharacter={vi.fn()}
-      onOpenCharacters={vi.fn()} onOpenChallenges={vi.fn()} />);
-    // Fight only until further notice: Play no longer advertises the Aura roster.
+  it('keeps the cabinet Fight-only: no Aura roster on the home', () => {
+    const html = renderToStaticMarkup(<CabinetPage inert onCreateFighter={vi.fn()} onOpenCharacters={vi.fn()} />);
     expect(html).toContain('Fight now');
     expect(html).not.toContain('Choose a character');
     expect(html).not.toContain('Play Aura');
