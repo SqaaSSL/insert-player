@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { LaunchFilm, LAUNCH_FILM } from './LaunchFilm.tsx';
 import { GameLandingPage } from '../pages/GameLandingPage.tsx';
-import { PlayPage } from '../pages/PlayPage.tsx';
+import { CabinetPage } from '../cabinet/CabinetPage.tsx';
 
 vi.mock('./AuraEntryPreview.tsx', () => ({ AuraEntryPreview: () => <div>Aura preview</div> }));
 vi.mock('./CombatEntryPreview.tsx', () => ({ CombatEntryPreview: () => <div>Combat preview</div> }));
@@ -28,12 +28,11 @@ describe('three-game landing film', () => {
     expect(html).toMatch(/<\/section><section class="product-entry__film"/);
   });
 
-  it('opens Play with what Insert Player is and the Fight round, with no film', () => {
-    const html = renderToStaticMarkup(<PlayPage onPlay={vi.fn()} onExplore={vi.fn()}
-      onOpenCharacters={vi.fn()} onOpenChallenges={vi.fn()} lastGame="aura" />);
-    expect(html).not.toContain(LAUNCH_FILM);
-    expect(html).not.toContain('product-entry__film');
+  it('keeps the film under the cabinet, after the Fight round', () => {
+    const html = renderToStaticMarkup(<CabinetPage inert onCreateFighter={vi.fn()} onOpenCharacters={vi.fn()} />);
+    expect(html).toContain(LAUNCH_FILM);
     expect(html.indexOf('Put your friends in a fighting game.')).toBeLessThan(html.indexOf('Fight now'));
+    expect(html.indexOf('Fight now')).toBeLessThan(html.indexOf('product-entry__film'));
     expect(html).not.toContain('More games');
   });
 });

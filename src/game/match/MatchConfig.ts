@@ -7,13 +7,17 @@ import type { AuraPlayerScore } from '../aura/AuraBattle.ts';
 import type { AuraChallenge, AuraChallengeRoutine } from '../aura/AuraChallenge.ts';
 import { ROUNDS_TO_WIN } from '../constants.ts';
 
-export type MatchExperience = 'standard' | 'trial' | 'onboarding';
+/**
+ * 'attract' is the cabinet's demo loop: CPU vs CPU, silent, restarting by
+ * itself, until a player inserts a coin and takes Player One's slot.
+ */
+export type MatchExperience = 'standard' | 'trial' | 'onboarding' | 'attract';
 
 export const MIN_MATCH_ROUNDS_TO_WIN = 1;
 export const MAX_MATCH_ROUNDS_TO_WIN = 5;
 
 export function isValidMatchExperience(value: unknown): value is MatchExperience {
-  return value === 'standard' || value === 'trial' || value === 'onboarding';
+  return value === 'standard' || value === 'trial' || value === 'onboarding' || value === 'attract';
 }
 
 export function isValidMatchRoundsToWin(value: unknown): value is number {
@@ -115,7 +119,7 @@ export function matchRestartFormat(data: MatchRestartFormat): MatchRestartFormat
  * focused DOM button instead of having Phaser prevent their browser defaults.
  */
 export function shouldCaptureMatchIntroKeys(experience: MatchExperience): boolean {
-  return experience !== 'trial';
+  return experience !== 'trial' && experience !== 'attract';
 }
 
 export interface OnlineMatchInfo {
@@ -137,6 +141,12 @@ export const PAUSE_EVENT = 'asf-pause';
 export const NET_STATE_EVENT = 'asf-net-state';
 export const RUNTIME_READY_EVENT = 'asf-runtime-ready';
 export const MATCH_START_EVENT = 'asf-match-start';
+/** Insert coin: the attract demo hands Player One to the person watching. */
+export const TAKE_CONTROL_EVENT = 'asf-take-control';
+export interface TakeControlDetail {
+  /** Explicit seed for the player's first round; omitted picks a fresh one. */
+  seed?: number;
+}
 export const RUSH_RUN_COMPLETE_EVENT = 'asf-rush-run-complete';
 export const RUSH_COMPANION_ORDER_EVENT = 'asf-rush-companion-order';
 export const AURA_INPUT_EVENT = 'asf-aura-input';
@@ -308,6 +318,7 @@ declare global {
     [NET_STATE_EVENT]: CustomEvent<NetStateDetail>;
     [RUNTIME_READY_EVENT]: CustomEvent<RuntimeReadyDetail>;
     [MATCH_START_EVENT]: CustomEvent<MatchStartDetail>;
+    [TAKE_CONTROL_EVENT]: CustomEvent<TakeControlDetail>;
     [RUSH_RUN_COMPLETE_EVENT]: CustomEvent<RushRunCompleteDetail>;
     [RUSH_COMPANION_ORDER_EVENT]: CustomEvent<RushCompanionOrderDetail>;
     [AURA_INPUT_EVENT]: CustomEvent<AuraInputDetail>;

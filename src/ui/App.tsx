@@ -1,7 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { HomePage } from './routes/HomePage.tsx';
-import { PlayPage } from './pages/PlayPage.tsx';
-import { FirstRunPage } from './pages/FirstRunPage.tsx';
+import { CabinetPage } from './cabinet/CabinetPage.tsx';
 import { GameLandingPage } from './pages/GameLandingPage.tsx';
 import type { TrialGameMode } from './components/TrialGameChoice.tsx';
 import { BattlesPage } from './pages/BattlesPage.tsx';
@@ -655,7 +654,7 @@ export function App({
 
   const exitFight = useCallback(() => {
     if (pendingMatch?.auraChallenge) { leaveFight('/challenges'); return; }
-    if (pendingMatch?.experience === 'trial' && pendingMatch.gameMode) { leaveFight(`/games/${pendingMatch.gameMode}`); return; }
+    if (pendingMatch?.experience === 'trial') { leaveFight('/'); return; }
     leaveFight(fightExitRoute(pendingMatch));
   }, [leaveFight, pendingMatch]);
 
@@ -809,10 +808,6 @@ export function App({
         />
       );
     }
-    if (route === '/' && !readLastGame(authSessionKey) && !onboardingStatus) {
-      return <FirstRunPage onPlay={tryGame} onExplore={(game) => navigate(`/games/${game}`)} onSignIn={onSignIn}
-        onSkip={() => navigate('/fighters/new', buildCreationSearch({ tier: 'rookie', creationPackage: 'complete', source: 'landing' }))} />;
-    }
     if (route.startsWith('/games/')) {
       const mode: FighterGameMode = route === '/games/fight' ? 'fight' : route === '/games/rush' ? 'rush' : 'aura';
       return <GameLandingPage mode={mode} onPlay={tryGame} onCreate={createForGame} onExplore={(game) => navigate(`/games/${game}`)}
@@ -822,11 +817,15 @@ export function App({
         onWatch={mode === 'rush' ? undefined : () => navigate(mode === 'aura' ? '/roster/aura-watch' : '/roster/watch')}
         onOpenCharacters={() => navigate('/gallery')} onOpenCredits={() => navigate('/credits')} onBack={() => navigate('/menu')} />;
     }
-    if (route === '/menu' || route === '/') return <PlayPage lastGame={readLastGame(authSessionKey)} onPlay={(mode) => readLastGame(authSessionKey) ? openGame(mode) : tryGame(mode)}
-      onExplore={(mode) => navigate(`/games/${mode}`)} onOpenCharacters={() => navigate('/gallery')} onOpenCommunity={() => navigate('/community')}
-      onOpenChallenges={() => navigate('/challenges')} onChooseCharacter={() => navigate('/roster/aura')}
-      onboardingStatus={onboardingStatus} onContinueOnboarding={() => navigate('/onboarding')}
-      onPlayDebut={(photoHash, mode) => navigate(debutDestination(mode), debutSearch(debutDestination(mode), photoHash))} />;
+    if (route === '/menu' || route === '/') {
+      return <CabinetPage key={authSessionKey} authSessionKey={authSessionKey} authSlot={authSlot} onSignIn={onSignIn}
+        onCreateFighter={() => navigate('/fighters/new', buildCreationSearch({ tier: 'rookie', returnTo: 'fight', creationPackage: 'complete', source: 'trial' }))}
+        onOpenCharacters={() => navigate('/gallery')} onOpenCommunity={() => navigate('/community')}
+        onOpenArcade={readLastGame(authSessionKey) ? () => openGame('fight') : undefined}
+        onPlayFallback={() => tryGame('fight')}
+        onboardingStatus={onboardingStatus} onContinueOnboarding={() => navigate('/onboarding')}
+        onPlayDebut={(photoHash) => navigate(debutDestination('fight'), debutSearch(debutDestination('fight'), photoHash))} />;
+    }
     if (route === '/credits') {
       let returnTo: AppRoute | null = null;
       try { const saved = sessionStorage.getItem(`insert-player:finisher-return:${authSessionKey}`); if (saved && isBattleRoute(saved)) returnTo = saved as AppRoute; } catch { /* optional return context */ }
@@ -1130,9 +1129,10 @@ export function App({
 
   if (isGameRoute(route) && !configurationError) return routedContent;
 
+  const cabinetRoute = route === '/' || route === '/menu';
   return (
     <div className="app-route-shell">
-      <AppHeader currentRoute={route} onNavigate={navigate} authSlot={authSlot} />
+      {cabinetRoute ? null : <AppHeader currentRoute={route} onNavigate={navigate} authSlot={authSlot} />}
       <CacheStatusBanner
         status={cacheStatus}
         message={cacheMessage}

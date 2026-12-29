@@ -1,0 +1,266 @@
+@reference "../styles.css";
+
+/* The cabinet: one screen that holds the real engine. A slim marquee bar on
+   top (logo, account), the arena, and a deck under it that is the attract
+   marquee until a coin goes in and the controls after. */
+
+@keyframes cabinet-glow {
+  0%, 100% { box-shadow: 0 0 14px rgba(255, 42, 42, 0.55), 0 0 36px rgba(255, 42, 42, 0.25); }
+  50% { box-shadow: 0 0 26px rgba(255, 42, 42, 0.95), 0 0 64px rgba(255, 42, 42, 0.45); }
+}
+@keyframes cabinet-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+body.is-cabinet-fight {
+  @apply overflow-hidden;
+}
+
+.cabinet {
+  @apply relative flex min-h-[100svh] flex-col overflow-x-hidden bg-[#050507] text-asf-text;
+}
+
+.cabinet__bar {
+  @apply relative z-30 flex h-12 shrink-0 items-center justify-between gap-4 border-b-2 border-asf-gold-deep
+         bg-[rgba(5,5,12,0.96)] px-4 shadow-[0_6px_18px_rgba(0,0,0,0.45)];
+}
+.cabinet__brand {
+  @apply inline-flex items-center gap-2 font-arcade text-[12px] uppercase tracking-[0.12em] text-asf-gold no-underline
+         [text-shadow:0_0_8px_rgba(255,214,90,0.45)] hover:text-asf-gold-bright;
+}
+.cabinet__mark {
+  @apply shrink-0;
+}
+.cabinet__bar-nav {
+  @apply flex min-w-0 items-center gap-3;
+}
+.cabinet__bar-nav .product-entry__text-link {
+  @apply min-h-9 py-1 text-[12px] no-underline;
+}
+.cabinet__signin {
+  @apply min-h-9 px-3 py-1 text-[10px];
+}
+
+/* The arena fills what the bar leaves. */
+.cabinet .game-shell.is-combat {
+  @apply h-[calc(100dvh-3rem)] min-h-[420px];
+}
+.cabinet__frame {
+  @apply bg-black;
+}
+.cabinet.is-attract .cabinet__frame {
+  @apply cursor-pointer;
+}
+
+/* Poster: the gameplay loop covers the arena until the engine reports ready. */
+.cabinet__poster {
+  @apply absolute inset-0 z-[5] bg-black transition-opacity duration-700 ease-out;
+}
+.cabinet__poster.is-hidden {
+  @apply pointer-events-none opacity-0;
+}
+.cabinet__poster .product-entry__preview.is-compact {
+  @apply aspect-auto h-full w-full min-h-0 rounded-none;
+}
+.cabinet__poster .combat-entry-preview__viewport video {
+  object-fit: cover;
+  object-position: 60% 40%;
+}
+.cabinet__poster .combat-entry-preview.is-compact .combat-entry-preview__controls {
+  @apply hidden;
+}
+
+/* Scanlines and the bottom shade that keeps the marquee readable. */
+.cabinet__shade {
+  @apply pointer-events-none absolute inset-0 z-[6] transition-opacity duration-500;
+  background:
+    linear-gradient(to top, rgba(5, 5, 7, 0.96) 0%, rgba(5, 5, 7, 0.78) 26%, rgba(5, 5, 7, 0.25) 52%, rgba(5, 5, 7, 0) 72%),
+    radial-gradient(120% 70% at 50% 110%, rgba(255, 42, 42, 0.2), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.22) 3px, rgba(0, 0, 0, 0.22) 4px);
+}
+.cabinet__shade.is-hidden {
+  @apply opacity-0;
+}
+
+/* The deck: on desktop the marquee floats over the arena (the shell is the
+   positioning box); on touch screens it is the cabinet's control panel, a
+   real row under the arena. The proof card lives inside the arena frame. */
+.cabinet__deck {
+  @apply contents;
+}
+.cabinet__marquee {
+  @apply absolute bottom-0 left-0 z-[15] flex w-full max-w-[760px] flex-col gap-4 px-8 pb-10 pt-6 transition-opacity duration-300;
+}
+.cabinet__marquee.is-hidden {
+  @apply pointer-events-none opacity-0;
+}
+.cabinet__copy {
+  @apply flex flex-col gap-2;
+}
+.cabinet__copy .product-entry__genre {
+  @apply mb-1 flex flex-wrap items-center gap-x-3 font-arcade text-[10px] uppercase tracking-[0.2em] text-asf-gold/80;
+}
+.cabinet__freeplay {
+  @apply text-asf-red [text-shadow:0_0_8px_rgba(255,42,42,0.9)] animate-[cabinet-blink_1.1s_steps(1)_infinite];
+}
+.cabinet__copy h1 {
+  @apply m-0 max-w-[14ch] text-[clamp(32px,4.4vw,68px)] leading-[1.08] text-asf-gold [text-wrap:balance]
+         [text-shadow:0_0_6px_rgba(255,214,90,0.75),0_0_22px_rgba(255,42,42,0.55),0_4px_0_rgba(0,0,0,0.9)];
+}
+.cabinet__copy .home-hero__claim {
+  @apply m-0 max-w-[60ch] text-lg leading-relaxed text-asf-cream [text-shadow:0_2px_0_rgba(0,0,0,0.9)] [text-wrap:pretty];
+}
+.cabinet__actions {
+  @apply flex flex-col items-start gap-2;
+}
+.cabinet__coin-button.asf-btn--primary {
+  @apply min-h-16 px-9 text-[14px] animate-[cabinet-glow_1.8s_ease-in-out_infinite];
+}
+.cabinet__coin {
+  @apply mb-0 mt-1 font-arcade text-[10px] uppercase tracking-[0.18em] text-asf-gold
+         [text-shadow:0_0_8px_rgba(255,214,90,0.6)] animate-[cabinet-blink_1.3s_steps(1)_infinite];
+}
+.cabinet__actions .product-entry__text-link {
+  @apply text-asf-cream decoration-asf-cream/40 hover:text-asf-gold;
+}
+
+/* The proof card: the selfie behind the fighter on screen, an arrow, his still. */
+.fight-home__proof {
+  @apply m-0 grid w-max max-w-[min(52%,340px)] grid-cols-[auto_auto_auto] items-center gap-x-2 gap-y-2
+         rounded-[6px] border border-asf-gold/45 bg-asf-bg-deep/85 p-3
+         shadow-[0_0_28px_rgba(255,214,90,0.18),0_8px_24px_rgba(0,0,0,0.6)] backdrop-blur-[2px];
+}
+.cabinet__proof {
+  @apply absolute right-8 top-[max(170px,24%)] z-[15];
+}
+.fight-home__proof-photo {
+  @apply h-[116px] w-auto -rotate-3 rounded-[3px] border-[5px] border-b-[14px] border-white bg-white object-cover shadow-[0_6px_14px_rgba(0,0,0,0.65)];
+}
+.fight-home__proof-arrow {
+  @apply font-arcade text-[22px] leading-none text-asf-gold [text-shadow:0_0_10px_rgba(255,214,90,0.85)];
+}
+.fight-home__proof-fighter {
+  @apply h-[128px] w-auto rounded-[3px] border border-asf-gold/60 object-cover shadow-[0_0_16px_rgba(255,42,42,0.45)];
+}
+.fight-home__proof figcaption {
+  @apply col-span-3 m-0 max-w-[28ch] font-sans text-[12px] leading-snug text-asf-cream;
+}
+.fight-home__proof figcaption strong {
+  @apply mr-1 font-arcade text-[9px] uppercase tracking-[0.14em] text-asf-gold;
+}
+
+/* Bigger cabinet HUD on wide desktop screens, in the demo and in the fight. */
+@media (pointer: fine) and (min-width: 1100px) {
+  .game-shell.is-combat .fight-hud {
+    zoom: 1.25;
+  }
+}
+@media (pointer: fine) and (min-width: 1700px) {
+  .game-shell.is-combat .fight-hud {
+    zoom: 1.5;
+  }
+}
+@media (min-width: 1400px) {
+  .cabinet__marquee {
+    @apply px-14 pb-14;
+  }
+  .cabinet__proof {
+    @apply right-14;
+  }
+  .fight-home__proof-photo {
+    @apply h-[140px];
+  }
+  .fight-home__proof-fighter {
+    @apply h-[152px];
+  }
+}
+
+/* The desktop keyboard legend is a reference, not the show: a little smaller here. */
+@media (pointer: fine) {
+  .cabinet .fight-keys {
+    zoom: 0.85;
+  }
+}
+
+/* Below the arena: the film and the collection links, in the reading column. */
+.cabinet__below {
+  @apply pt-2;
+}
+.cabinet__links {
+  @apply mt-6 border-t-0 pt-0;
+}
+
+/* Touch screens: the deck is a panel under the arena, like a control deck. */
+.cabinet.is-touch .cabinet__deck {
+  @apply relative z-20 flex min-w-0 max-w-full flex-col gap-3 overflow-hidden border-t border-asf-line bg-[#07060a] px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3;
+}
+.cabinet.is-touch .cabinet__marquee {
+  @apply static w-auto max-w-none gap-3 p-0;
+}
+.cabinet.is-touch .cabinet__copy h1 {
+  @apply max-w-none text-[26px];
+}
+.cabinet.is-touch .cabinet__copy .home-hero__claim {
+  @apply text-[14px] leading-snug;
+}
+.cabinet.is-touch .cabinet__copy {
+  @apply gap-1;
+}
+.cabinet.is-touch .cabinet__actions {
+  @apply items-stretch;
+}
+.cabinet.is-touch .cabinet__coin-button.asf-btn--primary {
+  @apply min-h-14;
+}
+.cabinet.is-touch .cabinet__coin {
+  @apply text-center;
+}
+.cabinet.is-touch .cabinet__actions .product-entry__text-link {
+  @apply justify-center;
+}
+/* On a phone the proof card floats in the arena, under the HUD, so the deck
+   stays short and the arena keeps its height. */
+.cabinet.is-touch .cabinet__proof {
+  @apply right-2 top-[108px] w-auto max-w-[200px] gap-x-1.5 gap-y-1 p-1.5;
+}
+.cabinet.is-touch .fight-home__proof-photo {
+  @apply h-[52px] border-[2px] border-b-[7px];
+}
+.cabinet.is-touch .fight-home__proof-arrow {
+  @apply text-[14px];
+}
+.cabinet.is-touch .fight-home__proof-fighter {
+  @apply h-[58px];
+}
+.cabinet.is-touch .fight-home__proof figcaption {
+  @apply min-w-0 text-[10px] leading-tight;
+}
+.cabinet.is-touch .fight-home__proof figcaption strong {
+  @apply text-[8px];
+}
+.cabinet.is-touch .cabinet__poster .combat-entry-preview__viewport video {
+  object-position: 50% 30%;
+}
+/* The demo fills the arena band on a phone; the camera already follows the fighters. */
+.cabinet.is-touch.is-attract .game-shell__canvas canvas,
+.cabinet.is-touch.is-joining .game-shell__canvas canvas {
+  object-fit: cover;
+  object-position: 50% 80%;
+}
+.cabinet.is-touch .cabinet__shade {
+  background:
+    linear-gradient(to top, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0) 30%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.22) 3px, rgba(0, 0, 0, 0.22) 4px);
+}
+.cabinet.is-touch .cabinet__bar-nav .product-entry__text-link {
+  @apply hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabinet__freeplay,
+  .cabinet__coin,
+  .cabinet__coin-button.asf-btn--primary {
+    @apply animate-none;
+  }
+}

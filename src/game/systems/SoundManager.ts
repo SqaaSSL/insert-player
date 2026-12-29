@@ -64,6 +64,8 @@ function createAudio(url: string): HTMLAudioElement {
   return audio;
 }
 
+const MASTER_GAIN = 0.4;
+
 export class SoundManager {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
@@ -90,6 +92,18 @@ export class SoundManager {
   private mediaUnlockAbort: AbortController | null = null;
   private auraPracticeBeatMs: number | null = null;
   private auraPracticeElapsedMs = 0;
+  private muted = false;
+
+  /**
+   * The attract demo runs silent until a coin goes in. Music and SFX keep
+   * running, so unmuting lands mid-track with no restart.
+   */
+  setMuted(muted: boolean): void {
+    this.muted = muted;
+    if (this.battleMusic) this.battleMusic.muted = muted;
+    for (const layer of this.auraCrowd) layer.audio.muted = muted;
+    if (this.masterGain) this.masterGain.gain.value = muted ? 0 : MASTER_GAIN;
+  }
 
   /** Fetch/decode enough music for playback while the loading curtain is up. */
   prepareBattleMusic(url: string, signal: AbortSignal): Promise<boolean> {
@@ -182,6 +196,7 @@ export class SoundManager {
     if (!this.battleMusic) {
       this.battleMusicUrl = url;
       this.battleMusic = createAudio(url);
+      this.battleMusic.muted = this.muted;
       this.battleMusic.loop = true;
       this.battleMusic.preload = 'auto';
       this.battleMusic.volume = BATTLE_MUSIC_VOLUME;
@@ -484,7 +499,7 @@ export class SoundManager {
     if (!this.ctx) {
       this.ctx = new AudioContext();
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = 0.4;
+      this.masterGain.gain.value = this.muted ? 0 : MASTER_GAIN;
       this.masterGain.connect(this.ctx.destination);
       this.noiseBuffer = this.createNoiseBuffer();
     }
@@ -610,6 +625,7 @@ export class SoundManager {
   /** One signature per new move bubble, never per frame or scored note. No
    * blocked sound is queued: an old bubble must stay silent after autoplay unlock. */
   playAuraMove(name: AuraAnimationName): void {
+    if (this.muted) return; // Silent demo: no AudioContext before a gesture.
     if (this.destroyed || this.mediaPlaybackPaused || typeof AudioContext === 'undefined') return;
     const tones = AURA_MOVE_SOUNDS[name];
     if (!tones) return;
@@ -629,6 +645,7 @@ export class SoundManager {
   /** Short, bounded cues for the visible count-in. The scene supplies the count
    * only when it changes, so rendering stalls never schedule a burst of ticks. */
   playAuraCountIn(count: 3 | 2 | 1 | 'go'): void {
+    if (this.muted) return; // Silent demo: no AudioContext before a gesture.
     if (this.destroyed || this.mediaPlaybackPaused || typeof AudioContext === 'undefined') return;
     if (count !== 'go' && ![3, 2, 1].includes(count)) return;
     this.prepareAuraMoveAudio();
@@ -686,6 +703,7 @@ export class SoundManager {
   }
 
   playHit(heavy: boolean): void {
+    if (this.muted) return; // Silent demo: no AudioContext before a gesture.
     // Bassy arcade thump: low square drop + lowpass-filtered noise.
     if (heavy) {
       this.osc('square', 95, 38, 170, 0.5);
@@ -698,6 +716,7 @@ export class SoundManager {
   }
 
   playBlock(): void {
+    if (this.muted) return; // Silent demo: no AudioContext before a gesture.
     const ctx = this.ensureContext();
     const master = this.getMaster();
     const now = ctx.currentTime;
@@ -725,6 +744,7 @@ export class SoundManager {
   }
 
   playWhoosh(): void {
+    if (this.muted) return; // Silent demo: no AudioContext before a gesture.
     const ctx = this.ensureContext();
     const master = this.getMaster();
     const now = ctx.currentTime;
@@ -751,23 +771,27 @@ export class SoundManager {
   }
 
   playKO(): void {
+    if (this.muted) return; // Silent demo: no AudioContext before a gesture.
     this.noiseBurst(400, 400, 1, 0.8, 5, 350);
     this.osc('sine', 120, 30, 400, 0.6);
     this.osc('sawtooth', 80, 25, 500, 0.3, 50);
   }
 
   playFireball(): void {
+    if (this.muted) return; // Silent demo: no AudioContext before a gesture.
     this.osc('sawtooth', 200, 1200, 250, 0.25);
     this.noiseBurst(300, 3000, 2, 0.2, 5, 280);
   }
 
   playUppercut(): void {
+    if (this.muted) return; // Silent demo: no AudioContext before a gesture.
     this.osc('sawtooth', 200, 800, 120, 0.35);
     this.noiseBurst(150, 1200, 2, 0.5, 2, 130);
     this.osc('sine', 300, 100, 80, 0.3, 80);
   }
 
   playAnnounce(type: 'round' | 'fight' | 'ko' | 'wins'): void {
+    if (this.muted) return; // Silent demo: no AudioContext before a gesture.
     switch (type) {
       case 'round':
         this.osc('square', 440, null, 150, 0.2);

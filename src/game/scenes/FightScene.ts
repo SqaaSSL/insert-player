@@ -10,6 +10,11 @@ import { InputManager } from "../systems/InputManager.ts";
 import { SoundManager } from "../systems/SoundManager.ts";
 import { HUD } from "../ui/HUD.ts";
 import { ScreenEffects } from "../effects/ScreenEffects.ts";
+
+/** Attract loop: how long the winner holds the pose before the next demo. */
+const ATTRACT_RESTART_DELAY_MS = 2_600;
+/** The free round a coin buys is winnable: the CPU rival plays at trial strength. */
+const ATTRACT_TAKEOVER_CPU_STRENGTH = 0.25;
 import { CREAM, HEAT, INK } from "../ui/CabinetGraphics.ts";
 import {
   MatchSimulation,
@@ -54,6 +59,7 @@ import {
   INTRO_STATE_EVENT,
   PAUSE_EVENT,
   MATCH_ACTION_EVENT,
+  TAKE_CONTROL_EVENT,
   MATCH_ACTIONS_VISIBILITY_EVENT,
   MATCH_COMPLETE_EVENT,
   NET_STATE_EVENT,
@@ -241,12 +247,14 @@ export class FightScene extends Phaser.Scene {
     this.battleCapture = new BattleCaptureSession();
     this.finalBattleSummary = null;
     this.restartFormat = matchRestartFormat(data);
-    this.experience = data.experience === "trial" ? "trial" : "standard";
+    this.experience = data.experience === "trial" ? "trial"
+      : data.experience === "attract" ? "attract" : "standard";
     this.roundsToWin = resolveMatchRoundsToWin(
       data.roundsToWin,
-      this.experience === "trial" ? 1 : ROUNDS_TO_WIN,
+      this.experience === "trial" || this.experience === "attract" ? 1 : ROUNDS_TO_WIN,
     );
-    this.cpuVsCpu = data.cpuVsCpu === true;
+    // The attract loop is always a CPU demo; nobody holds Player One yet.
+    this.cpuVsCpu = data.cpuVsCpu === true || this.experience === "attract";
     this.isVsAI = data.vsAI !== false || this.cpuVsCpu;
     this.p1PhotoHash = data.p1PhotoHash ?? null;
     this.p1Line = data.p1Line?.trim() || null;
@@ -317,6 +325,8 @@ export class FightScene extends Phaser.Scene {
     window.addEventListener(MATCH_ACTION_EVENT, this.onMatchAction);
     window.removeEventListener(MATCH_START_EVENT, this.onMatchStart);
     window.addEventListener(MATCH_START_EVENT, this.onMatchStart);
+    window.removeEventListener(TAKE_CONTROL_EVENT, this.onTakeControl);
+    window.addEventListener(TAKE_CONTROL_EVENT, this.onTakeControl);
 
     const p1Personality = getFighterPersonality(this.p1PersonalityId);
     const p2Personality = getFighterPersonality(this.p2PersonalityId);
@@ -343,6 +353,7 @@ export class FightScene extends Phaser.Scene {
 
     this.inputMgr = new InputManager(this);
     this.sound_mgr = new SoundManager();
+    this.sound_mgr.setMuted(this.experience === "attract");
     const keyboard = this.input.keyboard;
     const introKeys = [
       Phaser.Input.Keyboard.KeyCodes.ENTER,
@@ -1315,6 +1326,8 @@ export class FightScene extends Phaser.Scene {
     // sim allows: the loading screen already introduced both fighters, and
     // the card does not fit a phone. Offline only, so netplay stays in step.
     if (this.portraitViewWidth() && !this.online) return true;
+    // The demo loop has no audience for a versus card; straight to the fight.
+    if (this.experience === "attract") return true;
     return Boolean(
       (this.introEnterKey && Phaser.Input.Keyboard.JustDown(this.introEnterKey)) ||
       (this.introSpaceKey && Phaser.Input.Keyboard.JustDown(this.introSpaceKey)),
@@ -2426,6 +2439,18 @@ export class FightScene extends Phaser.Scene {
     }
     this.sound_mgr.stopBattleMusic();
     this.waitingForMatchInput = true;
+    if (this.experience === "attract") {
+      // Attract mode: hold the winner pose, then run it back on a new stage.
+      const epoch = this.sceneLifecycleEpoch;
+      this.time.delayedCall(ATTRACT_RESTART_DELAY_MS, () => {
+        if (!this.isCurrentSceneLifecycle(epoch) || this.matchActionCommitted) return;
+        this.matchActionCommitted = true;
+        // A different signature stage each loop keeps the demo moving.
+        this.stageId = pickStageThemeIdFromSeed(this.matchSeed + this.remix + 1);
+        this.restartMatch(this.remix + 1);
+      });
+      return;
+    }
     this.setMatchActionsVisible(true);
 
     const escKey = this.input.keyboard!.addKey(
@@ -2456,6 +2481,42 @@ export class FightScene extends Phaser.Scene {
       this.performMatchAction("menu");
     });
   }
+
+  /**
+   * Insert coin. The running demo becomes the player's free round: same two
+   * fighters, same stage, Player One now on the controls, one round to win,
+   * the versus card and the FIGHT! cue from the top.
+   */
+  private readonly onTakeControl = (event: WindowEventMap[typeof TAKE_CONTROL_EVENT]): void => {
+    if (this.experience !== "attract" || this.matchActionCommitted || !this.ready) return;
+    this.matchActionCommitted = true;
+    this.cleanupMatchOverUI();
+    this.sound_mgr.setMuted(false);
+    this.cameras.main.flash(220, 255, 255, 255);
+    const seed = event.detail?.seed ?? Math.floor(Math.random() * 0x7fffffff);
+    this.time.delayedCall(220, () => {
+      this.scene.restart({
+        experience: "trial",
+        roundsToWin: 1,
+        vsAI: true,
+        cpuVsCpu: false,
+        p1PhotoHash: this.p1PhotoHash ?? undefined,
+        p2PhotoHash: this.p2PhotoHash ?? undefined,
+        p1CloudFighterId: this.p1CloudFighterId,
+        p2CloudFighterId: this.p2CloudFighterId,
+        p1Name: this.p1Name,
+        p2Name: this.p2Name,
+        p1Line: this.p1Line,
+        p2Line: this.p2Line,
+        p1PersonalityId: "balanced",
+        p2PersonalityId: this.p2PersonalityId,
+        stageId: this.resolvedStageId,
+        remix: this.remix,
+        p2Difficulty: ATTRACT_TAKEOVER_CPU_STRENGTH,
+        seed,
+      } satisfies MatchSceneData);
+    });
+  };
 
   private readonly onMatchAction = (event: WindowEventMap[typeof MATCH_ACTION_EVENT]): void => {
     this.performMatchAction(event.detail.action);
@@ -2506,6 +2567,8 @@ export class FightScene extends Phaser.Scene {
         p2CloudFighterId: this.p2CloudFighterId,
         p1Name: this.p1Name,
         p2Name: this.p2Name,
+        p1Line: this.p1Line,
+        p2Line: this.p2Line,
         p1PersonalityId: this.p1PersonalityId,
         p2PersonalityId: this.p2PersonalityId,
         stageId: this.stageId ?? undefined,
@@ -2559,6 +2622,7 @@ export class FightScene extends Phaser.Scene {
     this.events.off(Phaser.Scenes.Events.DESTROY, this.onSceneLifecycleEnd);
     window.removeEventListener(MATCH_ACTION_EVENT, this.onMatchAction);
     window.removeEventListener(MATCH_START_EVENT, this.onMatchStart);
+    window.removeEventListener(TAKE_CONTROL_EVENT, this.onTakeControl);
     this.removeRecordingHook();
     if (this.online) {
       this.detachOnlineSession();
