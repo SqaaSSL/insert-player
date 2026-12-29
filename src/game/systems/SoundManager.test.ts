@@ -46,6 +46,28 @@ describe('SoundManager media', () => {
     vi.useRealTimers();
   });
 
+  it('never creates the music element while muted and starts it on unmute', () => {
+    vi.stubGlobal('Audio', FakeAudio);
+    const sound = new SoundManager();
+    sound.setMuted(true);
+    sound.startBattleMusic('/battle.mp3');
+    expect(FakeAudio.instances).toHaveLength(0);
+    sound.setMuted(false);
+    expect(FakeAudio.instances).toHaveLength(1);
+    expect(FakeAudio.instances[0].src).toBe('/battle.mp3');
+    expect(FakeAudio.instances[0].play).toHaveBeenCalledOnce();
+  });
+
+  it('forgets muted music once the match stops', () => {
+    vi.stubGlobal('Audio', FakeAudio);
+    const sound = new SoundManager();
+    sound.setMuted(true);
+    sound.startBattleMusic('/battle.mp3');
+    sound.stopBattleMusic();
+    sound.setMuted(false);
+    expect(FakeAudio.instances).toHaveLength(0);
+  });
+
   it('prepares actual canplay readiness without playing and reuses the prepared element at song zero', async () => {
     vi.stubGlobal('Audio', FakeAudio);
     const sound = new SoundManager();

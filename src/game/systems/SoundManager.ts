@@ -72,6 +72,8 @@ export class SoundManager {
   private noiseBuffer: AudioBuffer | null = null;
   private battleMusic: HTMLAudioElement | null = null;
   private battleMusicUrl: string | null = null;
+  /** Music asked for while muted (the silent attract demo): fetched on unmute. */
+  private pendingMusicUrl: string | null = null;
   private auraCrowd: AuraCrowdLayer[] = [];
   private auraCrowdRunning = false;
   private auraCrowdStarted = false;
@@ -103,6 +105,11 @@ export class SoundManager {
     if (this.battleMusic) this.battleMusic.muted = muted;
     for (const layer of this.auraCrowd) layer.audio.muted = muted;
     if (this.masterGain) this.masterGain.gain.value = muted ? 0 : MASTER_GAIN;
+    if (!muted && this.pendingMusicUrl) {
+      const url = this.pendingMusicUrl;
+      this.pendingMusicUrl = null;
+      this.startBattleMusic(url);
+    }
   }
 
   /** Fetch/decode enough music for playback while the loading curtain is up. */
@@ -205,6 +212,11 @@ export class SoundManager {
 
   startBattleMusic(url: string = BATTLE_MUSIC_URL): void {
     if (typeof Audio === 'undefined') return;
+    if (this.muted) {
+      // The silent demo would otherwise pull the whole track for nothing.
+      this.pendingMusicUrl = url;
+      return;
+    }
     this.stopAuraPracticeAudio();
     this.mediaPlaybackPaused = false;
 
@@ -342,6 +354,7 @@ export class SoundManager {
   }
 
   stopBattleMusic(): void {
+    this.pendingMusicUrl = null;
     this.mediaPlaybackPaused = true;
     this.auraPracticeBeatMs = null;
     this.auraPracticeElapsedMs = 0;

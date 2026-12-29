@@ -119,8 +119,11 @@ body.is-cabinet-fight {
 .cabinet__coin-button.asf-btn--primary {
   @apply min-h-[72px] px-12 text-[16px] tracking-[0.16em] animate-[cabinet-glow_1.8s_ease-in-out_infinite];
 }
+/* The coin line changes once the demo pair is known ("you play as Casual"),
+   so it must not size the centre column: inline-size containment keeps the
+   column at the button's width and the line overflows evenly on both sides. */
 .cabinet__coin {
-  @apply mb-0 mt-1 font-arcade text-[10px] uppercase tracking-[0.18em] text-asf-gold
+  @apply mb-0 mt-1 flex w-full justify-center whitespace-nowrap font-arcade text-[10px] uppercase tracking-[0.18em] text-asf-gold [contain:inline-size]
          [text-shadow:0_0_8px_rgba(255,214,90,0.6)] animate-[cabinet-blink_1.3s_steps(1)_infinite];
 }
 .cabinet__actions .product-entry__text-link {
@@ -219,7 +222,7 @@ body.is-cabinet-fight {
   @apply min-h-14 px-9 text-[14px];
 }
 .cabinet.is-touch .cabinet__coin {
-  @apply text-center;
+  @apply block whitespace-normal text-center [contain:none];
 }
 .cabinet.is-touch .cabinet__actions .product-entry__text-link {
   @apply justify-center;

@@ -25,7 +25,6 @@ import {
   isNewAccountForOnboarding,
   rememberPostSignUpTrialIntent,
 } from './ui/shared/onboardingFlow.ts';
-import '@fontsource/press-start-2p/latin-400.css';
 import '@fontsource/space-grotesk/latin-400.css';
 import '@fontsource/space-grotesk/latin-500.css';
 import '@fontsource/space-grotesk/latin-700.css';

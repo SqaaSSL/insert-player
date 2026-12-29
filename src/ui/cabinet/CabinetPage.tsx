@@ -86,6 +86,7 @@ async function loadAttractPair(): Promise<TrialFighterPair> {
       try {
         // Source views too: they are the portraits on the HUD and the versus card.
         await cloud.downloadArcadeFighterToLocal(fighter, apiContext, {
+          gameMode: 'fight',
           includeHighResolutionAssets: false,
           includeSourceAssets: true,
         });
