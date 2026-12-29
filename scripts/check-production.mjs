@@ -3380,7 +3380,16 @@ function assertLaunchMetadataIsWired() {
   if (textReferencesHostname(html, ['fonts.googleapis.com', 'fonts.gstatic.com'])) {
     throw new Error('Launch HTML must self-host fonts instead of sending player requests to Google Fonts.');
   }
-  if (!main.includes("import '@fontsource/press-start-2p/latin-400.css'")) {
+  // The arcade font is self-hosted from /assets/fonts: preloaded from the HTML
+  // head and declared in styles.css with font-display: block, so the marquee
+  // and the HUD never paint in the fallback monospace and jump.
+  if (
+    main.includes('@fontsource/press-start-2p') ||
+    !html.includes('<link rel="preload" href="/assets/fonts/press-start-2p-latin-400.woff2" as="font" type="font/woff2" crossorigin />') ||
+    !styles.includes("src: url('/assets/fonts/press-start-2p-latin-400.woff2') format('woff2');") ||
+    !styles.includes("font-family: 'Press Start 2P';") ||
+    !existsSync(join(root, 'public/assets/fonts/press-start-2p-latin-400.woff2'))
+  ) {
     throw new Error('Launch frontend must bundle the arcade font locally.');
   }
   if (
