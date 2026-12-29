@@ -273,7 +273,7 @@ body.is-cabinet-fight {
   @apply whitespace-nowrap text-[11px] tracking-[0.08em];
 }
 .cabinet.is-touch .cabinet__bar .auth-dock__button {
-  @apply min-h-9 px-2 py-1 text-[9px] tracking-[0.08em];
+  @apply min-h-9 whitespace-nowrap px-2 py-1 text-[9px] tracking-[0.08em];
 }
 .cabinet.is-touch .cabinet__bar .auth-dock__label {
   @apply max-w-[90px] text-[9px];
