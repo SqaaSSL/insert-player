@@ -593,6 +593,26 @@ describe('official Arcade HQ sprite hydration', () => {
     };
   }
 
+  it('fetches only the side view for the Fight portrait when source assets are otherwise skipped', async () => {
+    const fighter = await officialFighter();
+    vi.mocked(apiFetch).mockImplementation(async (input) => new Response(
+      new Blob([String(input).includes('/source.png') ? 'side-view' : 'runtime'], { type: 'image/png' }),
+      { status: 200 },
+    ));
+
+    await expect(downloadArcadeFighterToLocal(fighter, SYNC_CONTEXT, {
+      gameMode: 'fight', includeSourceAssets: false, includePortraitSource: true, includeHighResolutionAssets: false,
+    })).resolves.toMatchObject({ optionalAssetsSkipped: 0 });
+
+    const requestedUrls = vi.mocked(apiFetch).mock.calls.map(([input]) => String(input));
+    expect(requestedUrls.filter((url) => url.includes('/source.png'))).toHaveLength(1);
+    expect(requestedUrls.some((url) => url.includes('/hq/'))).toBe(false);
+    const meta = await getCachedMeta(arcadeFighterPhotoHash(fighter));
+    expect(meta?.sideViewBlob).toBeTruthy();
+    expect(meta?.originalPhotoBlob ?? null).toBeNull();
+    expect(meta?.uprightViewBlob ?? null).toBeNull();
+  });
+
   it('loads only Aura registration and finale moves for an official bundled performer, retaining HQ', async () => {
     const fighter = await officialFighter();
     const progress = vi.fn();
