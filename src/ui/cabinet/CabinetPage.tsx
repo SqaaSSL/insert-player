@@ -29,6 +29,7 @@ import { rememberLastGame } from '../shared/playerJourney.ts';
 import { ambilightEnabled, attachStageAmbilight, readAmbilightEnvironment, AMBILIGHT_SAMPLE_HEIGHT, AMBILIGHT_SAMPLE_WIDTH } from '../shared/stageAmbilight.ts';
 import type { TrialFighterPair } from '../shared/trialMatch.ts';
 import { useArcadeTouchLayout } from '../shared/useArcadeTouchLayout.ts';
+import { connectionAllowsLiveDemo, readConnectionHint } from '../shared/demoConnection.ts';
 import '../pages/product-entry.css';
 import './cabinet.css';
 
@@ -37,7 +38,9 @@ export const CABINET_CONTAINER_ID = 'cabinet-game';
 const ENGINE_BOOT_TIMEOUT_MS = 30_000;
 
 /**
- * poster: the gameplay loop video while the engine and fighters load.
+ * poster: the gameplay loop video while the engine and fighters load. On a
+ *   metered phone the engine waits here for the coin instead of downloading
+ *   the demo fighters unasked; the coin then boots it and takes control.
  * attract: the real engine runs a silent CPU demo; a coin takes Player One.
  * joining: coin accepted, the scene restarts as the player's free round.
  * play: the player's round, versus card first.
@@ -131,15 +134,28 @@ export function CabinetPage({
   const [startToken, setStartToken] = useState(0);
   const ambilightRef = useRef<HTMLCanvasElement | null>(null);
   const touch = useArcadeTouchLayout();
+  // A coin dropped before the engine exists: boot it and take control on ready.
+  const [armed, setArmed] = useState(false);
+  const armedRef = useRef(armed);
+  armedRef.current = armed;
+  const liveDemo = connectionAllowsLiveDemo(touch, readConnectionHint());
 
   const playing = phase === 'joining' || phase === 'play' || phase === 'result';
   const playerName = pair.player?.name ?? 'Player One';
   const proof = attractProofFor(pair) ?? (phase === 'poster' || phase === 'error' ? { fighter: null, proof: ATTRACT_PROOF.casual } : null);
   const proofName = proof?.fighter?.name ?? 'Casual';
 
+  const takeControl = useCallback(() => {
+    setPhase('joining');
+    rememberLastGame(authSessionKey, 'fight');
+    trackProductEvent('game_started', { game: 'fight', source: 'trial' });
+    window.scrollTo(0, 0);
+    window.dispatchEvent(new CustomEvent(TAKE_CONTROL_EVENT, { detail: {} }));
+  }, [authSessionKey]);
+
   // The engine: one Phaser game per epoch; the attract demo first.
   useEffect(() => {
-    if (inert) return;
+    if (inert || (!liveDemo && !armed)) return;
     let disposed = false;
     let game: Phaser.Game | null = null;
     let detachAmbilight: (() => void) | null = null;
@@ -165,6 +181,8 @@ export function CabinetPage({
         setPaused(false);
         window.dispatchEvent(new CustomEvent(MATCH_START_EVENT, { detail: { sceneKey: 'FightScene', startToken: token! } }));
         setPhase('play');
+      } else if (armedRef.current && phaseRef.current === 'poster') {
+        takeControl();
       } else {
         setPhase((current) => (current === 'poster' ? 'attract' : current));
       }
@@ -196,7 +214,7 @@ export function CabinetPage({
       game?.destroy(true);
       game = null;
     };
-  }, [engineEpoch, authSessionKey, inert]);
+  }, [engineEpoch, authSessionKey, inert, liveDemo, armed, takeControl]);
 
   // The round's outcome and the result sheet, from the engine's events.
   useEffect(() => {
@@ -237,17 +255,19 @@ export function CabinetPage({
   const insertCoin = useCallback(() => {
     const current = phaseRef.current;
     if (current === 'attract') {
-      setPhase('joining');
-      rememberLastGame(authSessionKey, 'fight');
-      trackProductEvent('game_started', { game: 'fight', source: 'trial' });
+      takeControl();
+      return;
+    }
+    if (current === 'poster' && !liveDemo && !armedRef.current) {
+      // Metered phone: the coin is what starts the download.
+      setArmed(true);
       window.scrollTo(0, 0);
-      window.dispatchEvent(new CustomEvent(TAKE_CONTROL_EVENT, { detail: {} }));
       return;
     }
     if (current === 'poster' || current === 'error') {
       void onPlayFallback?.();
     }
-  }, [authSessionKey, onPlayFallback]);
+  }, [liveDemo, onPlayFallback, takeControl]);
 
   // Press Start: Enter, Space, a controller's Start, or a tap on the demo.
   useEffect(() => {
@@ -289,8 +309,10 @@ export function CabinetPage({
   };
 
   const debutFighter = onboardingStatus?.fighter && !onboardingStatus.debutComplete && onPlayDebut ? onboardingStatus.fighter : null;
+  const booting = phase === 'poster' && armed;
   const coinLine = phase === 'attract' || playing
     ? `Insert coin · you play as ${playerName} · free`
+    : booting ? 'Loading the arena · a few seconds'
     : 'Insert coin · free · no account';
 
   const marquee = (
@@ -301,8 +323,8 @@ export function CabinetPage({
         <p className="home-hero__claim">{HOME_CLAIM}</p>
       </div>
       <div className="cabinet__actions">
-        <button type="button" className="asf-btn asf-btn--primary cabinet__coin-button" onClick={insertCoin} disabled={playing}>
-          Fight now
+        <button type="button" className="asf-btn asf-btn--primary cabinet__coin-button" onClick={insertCoin} disabled={playing || booting}>
+          {booting ? 'Loading…' : 'Fight now'}
         </button>
         <p className="cabinet__coin">{coinLine}</p>
         {debutFighter ? (
