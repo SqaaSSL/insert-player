@@ -1,0 +1,153 @@
+{
+  "revision": 27,
+  "game": "fight",
+  "p1": "Antonio",
+  "captures": {
+    "trump": {
+      "dir": "assets/captures/fight-antonio-trump-v27",
+      "opponent": "Donald Trump",
+      "stage": "Executive Rumble",
+      "sourceCommit": "ca9bd7aeb9497be1a741224032d218fb7341c66d",
+      "gameDiffHash": "c620244804a022194ed5f8570a41bcdcce480db8e301013370819861a66e7a52",
+      "method": "frame-exact real gameplay, no interpolation; anonymous browser-only clock/CPU instrumentation",
+      "masterSha256": "7795d903d30c8eeb8c5a58c95133733d762d115387e86d006d245db491c0b111",
+      "captureJsonSha256": "b98aab94150634ef2fd83499b7db740ef26171f8bbfbc6aa73c74c2ecd79d8b8",
+      "seconds": 40
+    },
+    "elon": {
+      "dir": "assets/captures/fight-antonio-elon-v27",
+      "opponent": "Elon Musk",
+      "stage": "Mars Incorporated",
+      "sourceCommit": "ca9bd7aeb9497be1a741224032d218fb7341c66d",
+      "gameDiffHash": "c620244804a022194ed5f8570a41bcdcce480db8e301013370819861a66e7a52",
+      "method": "frame-exact real gameplay, no interpolation; anonymous browser-only clock/CPU instrumentation",
+      "masterSha256": "c5356691d0fbf5f2f695a099e1ffbd3bb56a4896c6736cba6755fc69e41ee8dc",
+      "captureJsonSha256": "3134e3c62048d21b4cf0225eaff454867e8a5e0b109a68cf532c0fb8bb2c5e11",
+      "seconds": 40
+    },
+    "rosalia": {
+      "dir": "assets/captures/fight-antonio-rosalia-v27",
+      "opponent": "Rosalía",
+      "stage": "Tablao 3000",
+      "sourceCommit": "ca9bd7aeb9497be1a741224032d218fb7341c66d",
+      "gameDiffHash": "c620244804a022194ed5f8570a41bcdcce480db8e301013370819861a66e7a52",
+      "method": "frame-exact real gameplay, no interpolation; anonymous browser-only clock/CPU instrumentation",
+      "masterSha256": "471d18c291d026fec4c4fd92f2409895b0f76ffb82450b59f706f47ab37abf57",
+      "captureJsonSha256": "f247a8996ea6ae1e34eac49487b10bc31777b48bc9d215d170478234a8d0565b",
+      "seconds": 40
+    },
+    "lamine": {
+      "dir": "assets/captures/fight-antonio-lamine-v27",
+      "opponent": "Lamine Yamal",
+      "stage": "La Jaula 304",
+      "sourceCommit": "ca9bd7aeb9497be1a741224032d218fb7341c66d",
+      "gameDiffHash": "c620244804a022194ed5f8570a41bcdcce480db8e301013370819861a66e7a52",
+      "method": "frame-exact real gameplay, no interpolation; anonymous browser-only clock/CPU instrumentation",
+      "masterSha256": "cc5d6346eb9912e366b2d6448f3f33546e8278d8772804a59990b4cf381273db",
+      "captureJsonSha256": "988e7509a21a52be51385fbfa81ae01673b590bb04912f88e1672d53529199aa",
+      "seconds": 40
+    }
+  },
+  "reel": "assets/fight-reel-champions-v27.mp4",
+  "reelSha256": "0a027093c6fa12c9ceead234e4bfb532cd3de690eba713a31c33eb48a36f42e1",
+  "reelSeconds": 13.7,
+  "cuts": [
+    {
+      "id": "fight-cut-01",
+      "source": "trump",
+      "label": "Executive Rumble: Antonio leaps in, Trump's jump kick connects",
+      "start": 0.2,
+      "duration": 1.8,
+      "opponent": "Donald Trump",
+      "stage": "Executive Rumble",
+      "firstFrame": 6,
+      "frames": 54,
+      "reelStart": 0
+    },
+    {
+      "id": "fight-cut-02",
+      "source": "trump",
+      "label": "Executive Rumble: Trump SUPER fireball",
+      "start": 13.4,
+      "duration": 1.5,
+      "opponent": "Donald Trump",
+      "stage": "Executive Rumble",
+      "firstFrame": 402,
+      "frames": 45,
+      "reelStart": 1.8
+    },
+    {
+      "id": "fight-cut-03",
+      "source": "elon",
+      "label": "Mars Incorporated: Elon's jump kick, Antonio answers with a SUPER",
+      "start": 14.2,
+      "duration": 1.6,
+      "opponent": "Elon Musk",
+      "stage": "Mars Incorporated",
+      "firstFrame": 426,
+      "frames": 48,
+      "reelStart": 3.3
+    },
+    {
+      "id": "fight-cut-04",
+      "source": "elon",
+      "label": "Mars Incorporated: Antonio's fireball, Elon jumps",
+      "start": 28.2,
+      "duration": 1.6,
+      "opponent": "Elon Musk",
+      "stage": "Mars Incorporated",
+      "firstFrame": 846,
+      "frames": 48,
+      "reelStart": 4.9
+    },
+    {
+      "id": "fight-cut-05",
+      "source": "lamine",
+      "label": "La Jaula 304: Lamine leaps, Antonio's counter sends him flying",
+      "start": 2.3,
+      "duration": 1.4,
+      "opponent": "Lamine Yamal",
+      "stage": "La Jaula 304",
+      "firstFrame": 69,
+      "frames": 42,
+      "reelStart": 6.5
+    },
+    {
+      "id": "fight-cut-06",
+      "source": "lamine",
+      "label": "La Jaula 304: Antonio SUPER fireball on Lamine",
+      "start": 24.3,
+      "duration": 1.6,
+      "opponent": "Lamine Yamal",
+      "stage": "La Jaula 304",
+      "firstFrame": 729,
+      "frames": 48,
+      "reelStart": 7.9
+    },
+    {
+      "id": "fight-cut-07",
+      "source": "rosalia",
+      "label": "Tablao 3000: Antonio SUPER on Rosalía",
+      "start": 10.4,
+      "duration": 1.2,
+      "opponent": "Rosalía",
+      "stage": "Tablao 3000",
+      "firstFrame": 312,
+      "frames": 36,
+      "reelStart": 9.5
+    },
+    {
+      "id": "fight-cut-08",
+      "source": "rosalia",
+      "label": "Tablao 3000: K.O. on Rosalía and the victory pose",
+      "start": 29,
+      "duration": 3,
+      "opponent": "Rosalía",
+      "stage": "Tablao 3000",
+      "firstFrame": 870,
+      "frames": 90,
+      "reelStart": 10.7
+    }
+  ],
+  "note": "Real gameplay, frame-exact at 30 fps, four rounds against the Arcade champions; cuts are native trims concatenated once at CRF 17. No retiming, interpolation or inference."
+}

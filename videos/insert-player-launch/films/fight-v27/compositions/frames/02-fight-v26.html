@@ -1,0 +1,31 @@
+<template>
+  <style>
+    @font-face { font-family: "Press Start 2P"; src: url("assets/fonts/PressStart2P-400.woff2") format("woff2"); }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2"); font-weight: 700; }
+    #games-root { position: relative; width: 1920px; height: 1080px; }
+    .game-label-slot { position: absolute; inset: 0; }
+    .game-label { position: absolute; bottom: 64px; left: 64px; display: flex; align-items: center; gap: 28px; padding: 24px 30px; background: #04040d; border: 2px solid #ffce3a; color: #fff4d6; }
+    .game-label strong { font: 40px/1.2 "Press Start 2P", monospace; letter-spacing: 0; color: #ffce3a; }
+    .game-label span { font: 700 30px/1.3 "Space Grotesk", sans-serif; letter-spacing: 0; }
+    .game-label--extra strong { font-size: 26px; }
+    .game-label--extra span { font-size: 26px; }
+  </style>
+  <div data-hf-id="hf-f26r" id="fight-root" data-composition-id="02-fight-v26" data-duration="13.7" data-width="1920" data-height="1080">
+    <div id="fight-label-slot" data-hf-id="hf-f26s" class="clip game-label-slot" data-start="0.2" data-duration="3.8" data-track-index="1">
+      <div data-hf-id="hf-f26l" id="fight-label" class="game-label"><strong data-hf-id="hf-f26t">FIGHT</strong><span data-hf-id="hf-f26c">Your fighters. Your rivalry.</span></div>
+    </div>
+    <div id="ko-label-slot" data-hf-id="hf-f26k" class="clip game-label-slot" data-start="10.7" data-duration="3" data-track-index="1">
+      <div data-hf-id="hf-f26m" id="ko-label" class="game-label game-label--extra"><strong data-hf-id="hf-f26u">ONE ROUND. FREE.</strong><span data-hf-id="hf-f26d">No account needed.</span></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      for (const [selector, at, hold] of [['#fight-label', 0.2, 3.6], ['#ko-label', 10.7, 2.8]]) {
+        tl.fromTo(selector, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.2, ease: 'power3.out' }, at);
+        tl.to(selector, { opacity: 0, y: 12, duration: 0.2, ease: 'power2.in' }, at + hold);
+      }
+      window.__timelines['02-fight-v26'] = tl;
+    })();
+  </script>
+</template>
