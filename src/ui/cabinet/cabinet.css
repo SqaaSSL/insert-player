@@ -63,9 +63,12 @@ body.is-cabinet-fight {
 .cabinet__poster .product-entry__preview.is-compact {
   @apply aspect-auto h-full w-full min-h-0 rounded-none;
 }
+/* The loop is the engine canvas itself (16:9, no HUD), so it sits exactly where
+   Phaser fits the live canvas: contained and centred on desktop, covering the
+   arena band on touch. Poster → engine is then a crossfade, not a reframe. */
 .cabinet__poster .combat-entry-preview__viewport video {
-  object-fit: cover;
-  object-position: 60% 40%;
+  object-fit: contain;
+  object-position: 50% 50%;
 }
 .cabinet__poster .combat-entry-preview.is-compact .combat-entry-preview__controls {
   @apply hidden;
@@ -248,7 +251,8 @@ body.is-cabinet-fight {
   @apply text-[8px];
 }
 .cabinet.is-touch .cabinet__poster .combat-entry-preview__viewport video {
-  object-position: 50% 30%;
+  object-fit: cover;
+  object-position: 50% 80%;
 }
 /* The demo fills the arena band on a phone; the camera already follows the fighters. */
 .cabinet.is-touch.is-attract .game-shell__canvas canvas,
