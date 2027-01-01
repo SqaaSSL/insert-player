@@ -142,6 +142,9 @@ export interface CloudImportOptions {
   includeArchivedVersions?: boolean;
   includeRawAssets?: boolean;
   includeSourceAssets?: boolean;
+  /** With `includeSourceAssets: false`, still fetch the clean side view so the
+   * Fight intro and HUD can show the fighter's face instead of an initial. */
+  includePortraitSource?: boolean;
   allowIncomplete?: boolean;
   cloudManagement?: 'arcade' | 'crew';
   crew?: { id: string; name: string } | null;
@@ -1229,6 +1232,7 @@ export async function downloadCloudFighterToLocal(
   options.onProgress?.({ phase: 'checking', completed: 0, total: 0 });
   const includeRawAssets = options.includeRawAssets !== false;
   const includeSourceAssets = options.includeSourceAssets !== false;
+  const includePortraitSource = includeSourceAssets || options.includePortraitSource === true;
   if (!fighter.photoHash) {
     throw new Error(`Cloud fighter ${fighter.name} is missing a private sync hash.`);
   }
@@ -1274,7 +1278,7 @@ export async function downloadCloudFighterToLocal(
     ),
     loadSource(
       'side',
-      includeSourceAssets ? fighter.sources.side : null,
+      includePortraitSource ? fighter.sources.side : null,
       existingMeta?.sideViewBlob,
       `${fighter.name} side source`,
     ),
@@ -1319,7 +1323,7 @@ export async function downloadCloudFighterToLocal(
   let spritesImported = 0;
   let optionalAssetsSkipped = [
     includeSourceAssets && fighter.sources.original && !originalPhotoBlob,
-    includeSourceAssets && fighter.sources.side && !sideViewBlob,
+    includePortraitSource && fighter.sources.side && !sideViewBlob,
     includeSourceAssets && includeRawAssets && fighter.sources.sideRaw && !sideViewRawBlob,
     includeSourceAssets && fighter.sources.upright && !uprightViewBlob,
     includeSourceAssets && includeRawAssets && fighter.sources.uprightRaw && !uprightViewRawBlob,
@@ -1492,7 +1496,7 @@ export async function downloadArcadeFighterToLocal(
   options: {
     includeHighResolutionAssets?: boolean;
     includeSourceAssets?: boolean;
-  } & Pick<CloudImportOptions, 'gameMode' | 'signal' | 'assetTimeoutMs' | 'onProgress'> = {},
+  } & Pick<CloudImportOptions, 'gameMode' | 'includePortraitSource' | 'signal' | 'assetTimeoutMs' | 'onProgress'> = {},
 ): Promise<CloudImportResult> {
   if (!fighter.arcade || !fighter.public) {
     throw new Error(`${fighter.name} is not an active Arcade fighter.`);
@@ -1515,6 +1519,7 @@ export async function downloadArcadeFighterToLocal(
     includeArchivedVersions: false,
     includeRawAssets: includeHighResolutionAssets,
     includeSourceAssets: options.includeSourceAssets,
+    includePortraitSource: options.includePortraitSource,
     cloudManagement: 'arcade',
     gameMode: options.gameMode,
     signal: options.signal,

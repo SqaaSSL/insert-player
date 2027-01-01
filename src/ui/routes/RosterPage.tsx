@@ -155,6 +155,9 @@ export async function prepareRosterFighters(
         await downloadArcadeFighterToLocal(fighter.cloud, context, {
           gameMode,
           includeSourceAssets: false,
+          // One clean side view per champion (about half a megabyte) so the
+          // Fight intro and HUD show the face next to the name.
+          includePortraitSource: gameMode === 'fight',
           // Retain capable-device HQ for moves that actually render. Rush
           // already uses the lightweight combat atlas for its larger cast.
           ...(gameMode === 'rush' ? { includeHighResolutionAssets: false } : {}),
