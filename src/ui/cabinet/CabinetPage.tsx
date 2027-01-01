@@ -143,7 +143,7 @@ export function CabinetPage({
   const playing = phase === 'joining' || phase === 'play' || phase === 'result';
   const playerName = pair.player?.name ?? 'Player One';
   const proof = attractProofFor(pair) ?? (phase === 'poster' || phase === 'error' ? { fighter: null, proof: ATTRACT_PROOF.casual } : null);
-  const proofName = proof?.fighter?.name ?? 'Casual';
+  const proofName = proof?.fighter?.name ?? 'Antonio';
 
   const takeControl = useCallback(() => {
     setPhase('joining');

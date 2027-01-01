@@ -8,7 +8,7 @@ export type CombatPreviewStatus = 'loading' | 'playing' | 'paused' | 'reduced-mo
 
 export const COMBAT_PREVIEW_MEDIA: Readonly<Record<'fight' | 'rush', CombatPreviewMedia>> = {
   fight: {
-    // The real attract demo (Casual vs Rosalía, Tablao 3000) captured from the
+    // The real attract demo (Antonio vs Rosalía, Tablao 3000) captured from the
     // live engine by scripts/capture-fight-gameplay-preview.mjs: canvas only,
     // the cabinet overlays the real HUD.
     src: '/assets/insert-player-gameplay-2d85d8ad.mp4',

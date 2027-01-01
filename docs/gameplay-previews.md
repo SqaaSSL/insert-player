@@ -36,7 +36,7 @@ The legacy `auraPreviewCanvas` and its chart/presentation helpers remain inputs 
 
 | Game | Source | Poster |
 | --- | --- | --- |
-| Fight | `public/assets/insert-player-gameplay-2d85d8ad.mp4` (12 seconds, 1280×720, H.264, 30 fps, 2,274,399 bytes): the home's real attract demo, Casual vs Rosalía on Tablao 3000, ending on the KO close-up. Engine canvas only, no HUD: the cabinet overlays the live one. Captured with `scripts/capture-fight-gameplay-preview.mjs` | `public/assets/play-mode-fight-gameplay-poster-2d85d8ad.webp`, extracted at 0.5 seconds |
+| Fight | `public/assets/insert-player-gameplay-2d85d8ad.mp4` (12 seconds, 1280×720, H.264, 30 fps, 2,274,399 bytes): the home's real attract demo, Antonio vs Rosalía on Tablao 3000, ending on the KO close-up. Engine canvas only, no HUD: the cabinet overlays the live one. Captured with `scripts/capture-fight-gameplay-preview.mjs` | `public/assets/play-mode-fight-gameplay-poster-2d85d8ad.webp`, extracted at 0.5 seconds |
 | Rush | `public/assets/play-mode-rush-loop-v1.mp4` (9.96 seconds, 960×540, H.264, 24 fps, 961,994 bytes) | `public/assets/play-mode-rush-gameplay-poster-v1.webp`, extracted at 8.7 seconds |
 
 Rush was captured locally from the real Rush scene with Donald Trump, Lamine Yamal as CPU ally, Rookie difficulty, and Side Street. The recording includes movement, enemy encounters, attacks, damage, stage progression, and the canvas HUD. It contains no microphone or audio track. Automatic preview inputs use the existing virtual controls; the game still decides collisions, hits and outcomes.

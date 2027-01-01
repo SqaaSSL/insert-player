@@ -29,7 +29,7 @@ function bySlug(fighters: CloudFighter[], slug: string): CloudFighter | undefine
 }
 
 /**
- * The attract pairing: Casual (whose selfie the proof card shows) against
+ * The attract pairing: Antonio, slug casual (whose selfie the proof card shows) against
  * Rosalía. Anything missing falls back to the trial pairing so the demo
  * never waits on a specific fighter.
  */
