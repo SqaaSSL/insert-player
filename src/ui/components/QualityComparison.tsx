@@ -7,7 +7,7 @@ const EXAMPLES = [
 ] as const;
 
 const CHARACTERS = [
-  { id: 'casual', name: 'Casual', caption: 'Casual, the guy in grey from our launch video. His real Rookie and Champion animations, generated from the same photo.' },
+  { id: 'casual', name: 'Antonio', caption: 'Antonio, the guy in grey from our launch video. His real Rookie and Champion animations, generated from the same photo.' },
   { id: 'nova', name: 'Nova', caption: 'Two preserved generations of Nova, our synthetic demo character.' },
 ] as const;
 

@@ -19,7 +19,7 @@ export function PhotoToFighterOverlay({
   photo = CASUAL_SOURCE_PHOTO,
   still = CASUAL_FIGHTER_STILL,
   alt = 'A selfie of a man in a grey hoodie',
-  name = 'Casual',
+  name = 'Antonio',
   caption = 'That’s him in the hoodie, with every move.',
   className = '',
 }: PhotoToFighterOverlayProps) {

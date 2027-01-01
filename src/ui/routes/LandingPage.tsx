@@ -49,7 +49,7 @@ export const LANDING_STORIES: LandingStory[] = [
   // Fully synthetic casual-selfie example: nobody real, no licensing.
   {
     id: 'casual',
-    name: 'Casual',
+    name: 'Antonio',
     photo: '/assets/landing-panel-photo2-2de4f7af.webp',
     fighter: '/assets/landing-panel-fighter2-e9c8ad75.webp',
     fightVideo: CASUAL_FIGHT_LOOP_VIDEO,

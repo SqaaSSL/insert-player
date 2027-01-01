@@ -13,12 +13,12 @@ function fighter(id: string, slug: string, name: string, catchphrase: string | n
 const ROSTER = [
   fighter('t', 'donald-trump', 'Donald Trump'),
   fighter('p', 'player-one', 'Player One'),
-  fighter('c', 'casual', 'Casual', 'One familiar face. Every game.'),
+  fighter('c', 'casual', 'Antonio', 'One familiar face. Every game.'),
   fighter('r', 'rosalia-v2', 'Rosalía'),
 ];
 
 describe('attract demo pairing', () => {
-  it('puts Casual, whose selfie the cabinet shows, against Rosalía', () => {
+  it('puts Antonio, whose selfie the cabinet shows, against Rosalía', () => {
     const pair = selectAttractFighters(ROSTER);
     expect(pair.player?.arcade?.slug).toBe('casual');
     expect(pair.opponent?.arcade?.slug).toBe('rosalia-v2');
@@ -39,7 +39,7 @@ describe('attract demo pairing', () => {
   it('builds a silent, self-restarting CPU demo with each fighter\'s own line', () => {
     const data = buildAttractMatchData(selectAttractFighters(ROSTER), 7);
     expect(data).toMatchObject({ experience: 'attract', cpuVsCpu: true, vsAI: true, roundsToWin: 1, gameMode: 'fight', seed: 7 });
-    expect(data.p1Name).toBe('Casual');
+    expect(data.p1Name).toBe('Antonio');
     expect(data.p1Line).toBe('One familiar face. Every game.');
     expect(data.p2Line).toBe('Rosalía line.');
     expect(data.stageId).toBeTruthy();
