@@ -4712,15 +4712,17 @@
   }
 
   .fight-hud__name {
-    @apply truncate font-arcade text-[17px] leading-none text-asf-cream
+    @apply truncate font-arcade text-[16px] leading-none text-asf-cream
            [text-shadow:0_3px_0_rgba(0,0,0,0.9),0_0_14px_rgba(0,0,0,0.6)]
            [@media(pointer:coarse)]:text-[13px];
   }
 
+  /* 9px keeps a 12-letter champion name ("DONALD TRUMP", "LAMINE YAMAL")
+     plus "SHOWBOAT · CHAMPION" inside the 414px column at 1080p; the name
+     only truncates as a last resort. */
   .fight-hud__tag {
     @apply shrink-0 rounded-[2px] border border-asf-blue bg-[rgba(5,5,12,0.85)] px-1.5
-           py-1 font-arcade text-[11px] leading-none text-asf-blue
-           [@media(pointer:coarse)]:text-[10px];
+           py-1 font-arcade text-[9px] leading-none text-asf-blue;
   }
 
   .fight-hud__bar-frame {
@@ -4829,8 +4831,10 @@
     @apply text-asf-red [animation:fight-hud-timer-blink_1s_steps(1)_infinite] motion-reduce:animate-none;
   }
 
+  /* "EXECUTIVE RUMBLE · SIGNATURE MATCH" wraps onto two lines instead of
+     ending in an ellipsis. */
   .fight-hud__match-label {
-    @apply max-w-[220px] truncate text-center font-arcade text-[11px] leading-tight
+    @apply line-clamp-2 max-w-[220px] text-center font-arcade text-[11px] leading-tight
            text-asf-gold [text-shadow:0_2px_0_rgba(0,0,0,0.85)];
   }
 
@@ -5081,7 +5085,7 @@
     .game-shell.is-combat .fight-hud__meter-bar { @apply h-1.5; }
     .game-shell.is-combat .fight-hud__center { @apply w-14 gap-1; }
     .game-shell.is-combat .fight-hud__timer { @apply text-[20px]; }
-    .game-shell.is-combat .fight-hud__match-label { @apply max-w-14 text-[6px]; }
+    .game-shell.is-combat .fight-hud__match-label { @apply line-clamp-1 max-w-14 text-[6px]; }
     .game-shell.is-combat .game-shell__gallery-link { @apply top-16 right-auto left-2 block px-3 text-[9px]; }
     .game-shell.is-combat .fight-pause-button { @apply top-16; }
   }
