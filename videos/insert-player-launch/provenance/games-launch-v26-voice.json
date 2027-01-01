@@ -1,0 +1,187 @@
+{
+  "revision": 26,
+  "game": "multigame",
+  "duration": 29.25,
+  "output": "assets/generated/launch-voice-games-v26.wav",
+  "sha256": "bddaa6f4606bc5430c4413d6f5013e733aeec2a279a350f263c691fbbc429227",
+  "newInference": false,
+  "playbackRate": 1,
+  "sources": {
+    "games": {
+      "file": "assets/generated/tts-launch-three-games-v20-matched.wav",
+      "sha256": "a8fccdcca6268ceaa0e7e2ae9b6514957586f85bf2c6cd84ba46616d00d70da7"
+    },
+    "aura": {
+      "file": "assets/generated/tts-launch-aura-farming-v21-matched.wav",
+      "sha256": "1bd6b37892fd59c20f1453df20083ec22dcdc7a9693281cad6ecff56ca58d5df"
+    },
+    "friends": {
+      "file": "assets/generated/tts-launch-friends-v4.wav",
+      "sha256": "8bfd6efccb2351ccbb926435f638bb349838e2826cc5d9491914c8a1aacd03dc"
+    }
+  },
+  "cues": [
+    {
+      "source": "games",
+      "range": [
+        0,
+        2.9
+      ],
+      "at": 1.2,
+      "text": "One character. Three games.",
+      "speech": [
+        0.19,
+        2.9
+      ]
+    },
+    {
+      "source": "games",
+      "range": [
+        2.9,
+        7.3
+      ],
+      "at": 4.9,
+      "text": "Challenge your friends in Fight. Your fighters.\nYour rivalry.",
+      "speech": [
+        3.15,
+        7.2
+      ]
+    },
+    {
+      "source": "games",
+      "range": [
+        7.4,
+        10.4
+      ],
+      "at": 11.3,
+      "text": "Team up with a CPU ally in Rush.",
+      "speech": [
+        7.49,
+        10.3
+      ]
+    },
+    {
+      "source": "aura",
+      "range": [
+        0,
+        2.3
+      ],
+      "at": 16.6,
+      "text": "This is Aura farming.",
+      "speech": [
+        0.28,
+        2.2
+      ]
+    },
+    {
+      "source": "aura",
+      "range": [
+        2.3,
+        7.55
+      ],
+      "at": 18.95,
+      "text": "Hit the beat. Build your flow. Stack up Aura.",
+      "speech": [
+        2.3,
+        7.5
+      ]
+    },
+    {
+      "source": "friends",
+      "range": [
+        9.58,
+        12.04
+      ],
+      "at": 25,
+      "text": "Ready? Insert Player.",
+      "speech": [
+        9.58,
+        11.8
+      ]
+    }
+  ],
+  "silence": [
+    {
+      "source": "games",
+      "at": 2.9,
+      "peakDb": -70.3
+    },
+    {
+      "source": "games",
+      "at": 2.9,
+      "peakDb": -70.3
+    },
+    {
+      "source": "games",
+      "at": 7.3,
+      "peakDb": -68.7
+    },
+    {
+      "source": "games",
+      "at": 7.4,
+      "peakDb": -59.2
+    },
+    {
+      "source": "games",
+      "at": 10.4,
+      "peakDb": -68.7
+    },
+    {
+      "source": "aura",
+      "at": 2.3,
+      "peakDb": -67.4
+    },
+    {
+      "source": "aura",
+      "at": 2.3,
+      "peakDb": -67.4
+    },
+    {
+      "source": "aura",
+      "at": 7.55,
+      "peakDb": -62.4
+    },
+    {
+      "source": "friends",
+      "at": 9.58,
+      "peakDb": -72.2
+    },
+    {
+      "source": "friends",
+      "at": 12.04,
+      "peakDb": -68.7
+    }
+  ],
+  "captions": [
+    {
+      "start": 1.39,
+      "end": 4.1,
+      "text": "One character. Three games."
+    },
+    {
+      "start": 5.15,
+      "end": 9.2,
+      "text": "Challenge your friends in Fight. Your fighters.\nYour rivalry."
+    },
+    {
+      "start": 11.39,
+      "end": 14.2,
+      "text": "Team up with a CPU ally in Rush."
+    },
+    {
+      "start": 16.88,
+      "end": 18.8,
+      "text": "This is Aura farming."
+    },
+    {
+      "start": 18.95,
+      "end": 24.15,
+      "text": "Hit the beat. Build your flow. Stack up Aura."
+    },
+    {
+      "start": 25,
+      "end": 27.22,
+      "text": "Ready? Insert Player."
+    }
+  ]
+}

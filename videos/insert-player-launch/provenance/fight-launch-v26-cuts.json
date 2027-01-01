@@ -1,0 +1,94 @@
+{
+  "revision": 26,
+  "game": "fight",
+  "p1": "Antonio",
+  "p2": "Player One",
+  "stage": "Executive Rumble",
+  "capture": {
+    "dir": "assets/captures/fight-antonio-player-one-v26",
+    "sourceCommit": "83174b88a5105afbd16fd111fe22b63bad716421",
+    "gameDiffHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "method": "frame-exact real gameplay, no interpolation; anonymous browser-only clock/CPU instrumentation",
+    "masterSha256": "b1c030ad69b4bf70e00b2359ccc00907dae1c23a4be7ebb97597857c8d8758d1",
+    "captureJsonSha256": "16389eeb3712035b705371b98c92b5f6e22b2c2983d3e45c10b0a1fe41ec4d37",
+    "seconds": 60
+  },
+  "reel": "assets/fight-reel-antonio-v26.mp4",
+  "reelSha256": "7afc7eaacfee7d67f51ff8fb9bcd00d4c3055ba5b7df308d0cf40d93ef38b67b",
+  "reelSeconds": 13.7,
+  "cuts": [
+    {
+      "id": "fight-cut-01",
+      "label": "opening jump clash",
+      "start": 0.8,
+      "duration": 1.8,
+      "firstFrame": 24,
+      "frames": 54,
+      "reelStart": 0
+    },
+    {
+      "id": "fight-cut-02",
+      "label": "crouch exchange",
+      "start": 2.9,
+      "duration": 1.5,
+      "firstFrame": 87,
+      "frames": 45,
+      "reelStart": 1.8
+    },
+    {
+      "id": "fight-cut-03",
+      "label": "jump kick and hits",
+      "start": 5.4,
+      "duration": 1.7,
+      "firstFrame": 162,
+      "frames": 51,
+      "reelStart": 3.3
+    },
+    {
+      "id": "fight-cut-04",
+      "label": "sparks exchange",
+      "start": 8.6,
+      "duration": 1.3,
+      "firstFrame": 258,
+      "frames": 39,
+      "reelStart": 5
+    },
+    {
+      "id": "fight-cut-05",
+      "label": "knockdown with hit flash",
+      "start": 13.2,
+      "duration": 1.6,
+      "firstFrame": 396,
+      "frames": 48,
+      "reelStart": 6.3
+    },
+    {
+      "id": "fight-cut-06",
+      "label": "counter",
+      "start": 17.4,
+      "duration": 1.2,
+      "firstFrame": 522,
+      "frames": 36,
+      "reelStart": 7.9
+    },
+    {
+      "id": "fight-cut-07",
+      "label": "SUPER fireball",
+      "start": 23.4,
+      "duration": 1.6,
+      "firstFrame": 702,
+      "frames": 48,
+      "reelStart": 9.1
+    },
+    {
+      "id": "fight-cut-08",
+      "label": "KO call and victory pose",
+      "start": 26.6,
+      "duration": 3,
+      "firstFrame": 798,
+      "frames": 90,
+      "reelStart": 10.7
+    }
+  ],
+  "note": "Real gameplay, frame-exact at 30 fps; cuts are native trims concatenated once at CRF 17. No retiming, interpolation or inference."
+}

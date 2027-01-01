@@ -1,0 +1,53 @@
+{
+  "revision": 26,
+  "game": "rush",
+  "p1": "Player One",
+  "ally": "Elon Musk",
+  "capture": {
+    "dir": "assets/captures/rush-player-one-elon-v26b",
+    "sourceCommit": "83174b88a5105afbd16fd111fe22b63bad716421",
+    "gameDiffHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "method": "frame-exact real gameplay, no interpolation; anonymous browser-only clock/CPU instrumentation",
+    "canvasBox": {
+      "x": 181,
+      "y": 0,
+      "width": 1557,
+      "height": 876
+    },
+    "masterSha256": "e016954870646d8788d94cafe2cc3c00e3ce22735de79d2b7f2e0d064e0f54d9",
+    "captureJsonSha256": "919a74a96ec7bfa43b5e7d7f98f65559f749ae503457cb78a524a5f7dd8c2e2e",
+    "seconds": 40
+  },
+  "reel": "assets/rush-reel-player-one-v26.mp4",
+  "reelSha256": "af5914e0d1e704a75d61d6aa901744308406583174634d51ff53b414c8b73424",
+  "reelSeconds": 5.5,
+  "cuts": [
+    {
+      "id": "rush-cut-01",
+      "label": "wave 2: Player One and Elon against hostiles",
+      "start": 12.5,
+      "duration": 3,
+      "firstFrame": 375,
+      "frames": 90,
+      "progressRange": [
+        2138.4981745930645,
+        2210.781396846455
+      ],
+      "reelStart": 0
+    },
+    {
+      "id": "rush-cut-02",
+      "label": "roadblock 3: gate captain",
+      "start": 27.5,
+      "duration": 2.5,
+      "firstFrame": 825,
+      "frames": 75,
+      "progressRange": [
+        3127.0330105713074,
+        3205.4095081474184
+      ],
+      "reelStart": 3
+    }
+  ],
+  "note": "Real Rush gameplay, frame-exact at 30 fps, cropped to the recorded canvas box and scaled to 1080p. Native trims concatenated once at CRF 17. No retiming, interpolation or inference."
+}

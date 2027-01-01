@@ -1,0 +1,129 @@
+{
+  "revision": 26,
+  "game": "aura",
+  "p1": "Donald Trump",
+  "p2": "Rosalía",
+  "capture": {
+    "dir": "assets/captures/aura-trump-rosalia-v26c",
+    "sourceCommit": "83174b88a5105afbd16fd111fe22b63bad716421",
+    "gameDiffHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "method": "frame-exact real gameplay, no interpolation; anonymous browser-only clock/CPU instrumentation",
+    "masterSha256": "1ce758a121526d087f5000be67d526c726c3c3286b3be5231bc04b51f0189208",
+    "captureJsonSha256": "2b69a422d072f18cc0e197a977748b56365fc145cb21964f6aa722a1051263d2",
+    "seconds": 40,
+    "scores": [
+      [
+        "1,000 AURA",
+        "0 AURA"
+      ],
+      [
+        "64,000 AURA",
+        "51,225 AURA"
+      ]
+    ]
+  },
+  "reel": "assets/aura-reel-trump-rosalia-v26.mp4",
+  "reelSha256": "98599146a5228f4d9e2965d5391573226829422f9b0424ccb3e4e213a306720a",
+  "reelSeconds": 13,
+  "cuts": [
+    {
+      "id": "aura-cut-01",
+      "start": 0.3,
+      "duration": 1.6,
+      "slot": 0,
+      "character": "Donald Trump",
+      "animations": [
+        "aura_one_leg"
+      ],
+      "uniquePoses": 7,
+      "longestHoldSeconds": 0.3,
+      "restingFrames": 0,
+      "reelStart": 0
+    },
+    {
+      "id": "aura-cut-02",
+      "start": 9.8,
+      "duration": 1.6,
+      "slot": 1,
+      "character": "Rosalía",
+      "animations": [
+        "aura_glide"
+      ],
+      "uniquePoses": 8,
+      "longestHoldSeconds": 0.2,
+      "restingFrames": 0,
+      "reelStart": 1.6
+    },
+    {
+      "id": "aura-cut-03",
+      "start": 3.8,
+      "duration": 1.9,
+      "slot": 0,
+      "character": "Donald Trump",
+      "animations": [
+        "aura_floor_worm"
+      ],
+      "uniquePoses": 8,
+      "longestHoldSeconds": 0.23333333333333334,
+      "restingFrames": 0,
+      "reelStart": 3.2
+    },
+    {
+      "id": "aura-cut-04",
+      "start": 22.8,
+      "duration": 2.2,
+      "slot": 1,
+      "character": "Rosalía",
+      "animations": [
+        "aura_mog_check"
+      ],
+      "uniquePoses": 8,
+      "longestHoldSeconds": 0.16666666666666666,
+      "restingFrames": 0,
+      "reelStart": 5.1
+    },
+    {
+      "id": "aura-cut-05",
+      "start": 19.3,
+      "duration": 1.9,
+      "slot": 0,
+      "character": "Donald Trump",
+      "animations": [
+        "aura_six_seven"
+      ],
+      "uniquePoses": 8,
+      "longestHoldSeconds": 0.16666666666666666,
+      "restingFrames": 0,
+      "reelStart": 7.3
+    },
+    {
+      "id": "aura-cut-06",
+      "start": 27,
+      "duration": 2,
+      "slot": 1,
+      "character": "Rosalía",
+      "animations": [
+        "aura_six_seven"
+      ],
+      "uniquePoses": 8,
+      "longestHoldSeconds": 0.16666666666666666,
+      "restingFrames": 0,
+      "reelStart": 9.2
+    },
+    {
+      "id": "aura-cut-07",
+      "start": 34.9,
+      "duration": 1.8,
+      "slot": 0,
+      "character": "Donald Trump",
+      "animations": [
+        "aura_glide"
+      ],
+      "uniquePoses": 8,
+      "longestHoldSeconds": 0.2,
+      "restingFrames": 0,
+      "reelStart": 11.2
+    }
+  ],
+  "note": "Real Aura gameplay, frame-exact at 30 fps, audited per frame from capture.json. Native trims concatenated once at CRF 17. No retiming, interpolation or inference."
+}

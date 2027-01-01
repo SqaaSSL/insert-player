@@ -1,0 +1,95 @@
+{
+  "revision": 26,
+  "game": "aura",
+  "duration": 22.65,
+  "source": "assets/generated/launch-voice-aura-v22.wav",
+  "sourceSha256": "22a486755fa901652ede60640ad4f3f532a7c438fec8db51d9b322854e515d31",
+  "output": "assets/generated/launch-voice-aura-v26.wav",
+  "sha256": "c03d32eb0385a0d42493dea2019e4c6f02b602f9f21291c37287b0256cebdefa",
+  "newInference": false,
+  "playbackRate": 1,
+  "ranges": [
+    {
+      "range": [
+        0,
+        15.5
+      ],
+      "at": 0,
+      "roles": [
+        "aura-hook",
+        "aura-flow",
+        "aura-friends"
+      ]
+    },
+    {
+      "range": [
+        18.5,
+        21.6
+      ],
+      "at": 15.9,
+      "roles": [
+        "aura-social"
+      ]
+    },
+    {
+      "range": [
+        35.15,
+        40.15
+      ],
+      "at": 19.6,
+      "roles": [
+        "brand-close"
+      ]
+    }
+  ],
+  "silence": [
+    {
+      "at": 15.5,
+      "peakDb": -91
+    },
+    {
+      "at": 18.5,
+      "peakDb": -91
+    },
+    {
+      "at": 21.6,
+      "peakDb": -91
+    },
+    {
+      "at": 35.15,
+      "peakDb": -91
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.27,
+      "end": 2.95,
+      "text": "Your photo. Your character."
+    },
+    {
+      "start": 3.16,
+      "end": 5.2,
+      "text": "Start farming Aura."
+    },
+    {
+      "start": 6.1,
+      "end": 9.95,
+      "text": "Hit the beat. Build your flow. Stack up Aura."
+    },
+    {
+      "start": 11.09,
+      "end": 15.2,
+      "text": "Challenge your friends. Take the lead.\nOwn the spotlight."
+    },
+    {
+      "start": 16.3,
+      "end": 18.5,
+      "text": "Give the group chat something to talk about."
+    },
+    {
+      "start": 19.95,
+      "end": 22.17,
+      "text": "Ready? Insert Player."
+    }
+  ]
+}
